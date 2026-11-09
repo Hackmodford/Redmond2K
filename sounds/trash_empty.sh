@@ -8,6 +8,18 @@
 # many items sends a burst of events; play once, then wait for 1s of quiet.
 set -euo pipefail
 
+# Single instance, same as navigation_click.sh: logout doesn't stop us
+# (KillUserProcesses=no), so each login would add a copy. We run as our own
+# process group so replacing an old instance also takes down its gio
+# monitor / findmnt children.
+[[ $(ps -o pgid= -p $$) -eq $$ ]] || exec setsid "$0" "$@"
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/redmond2k-trash-sound.pid"
+if old=$(cat "$PIDFILE" 2>/dev/null) && [[ $old != "$$" ]] \
+    && [[ $(ps -o args= -p "$old" 2>/dev/null) == "$(ps -o args= -p $$)" ]]; then
+    kill -- "-$old" 2>/dev/null || true
+fi
+echo $$ > "$PIDFILE"
+
 SOUND="$HOME/.local/share/sounds/Redmond2K/stereo/trash-empty.wav"
 HOME_TRASH="${XDG_DATA_HOME:-$HOME/.local/share}/Trash"
 uid=$(id -u)
