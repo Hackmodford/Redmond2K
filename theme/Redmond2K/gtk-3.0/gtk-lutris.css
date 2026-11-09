@@ -1,0 +1,21 @@
+/* Lutris-only overrides.
+   GTK3 loads gtk-<variant>.css instead of gtk.css when an app runs with
+   GTK_THEME=Redmond2K:<variant>, so the Lutris launcher sets
+   GTK_THEME=Redmond2K:lutris and only Lutris picks this file up.
+   The GTK-NoCSD header bar styling lives in gtk-csd.css for all apps. */
+@import url("gtk.css");
+
+/* Game grid/list: Lutris builds this scrolled window in code and puts it
+   in a stack inside an overlay, a path the general sunken-border selectors
+   in gtk-frame.css don't cover. Give it the same 2px sunken client edge
+   as the sidebar next to it. */
+overlay > stack > scrolledwindow {
+    padding: 1px;
+    margin: 0;
+    background-color: @bg_color;
+    border: 1px solid @dark_shadow;
+    border-bottom: 1px solid @light_shadow;
+    border-right: 1px solid @light_shadow;
+    border-radius: 0;
+    box-shadow: 1px 1px @borders inset, -1px -1px @theme_bg_color inset;
+}

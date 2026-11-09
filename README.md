@@ -132,6 +132,83 @@ For Wine applications, apply the matching colour scheme:
 wine regedit "theme/Redmond2K/wine/Redmond97 SE Millennium.reg"
 ```
 
+### Apps that draw their own title bar (Lutris, Disks, …)
+
+Some GTK apps replace the window title bar with their own "header bar"
+(client-side decorations, CSD): Lutris, GNOME Disks, Passwords and Keys,
+Catfish, Problem Reporting. They skip xfwm4's Win2K title bar and draw a big
+blue bar with oversized buttons instead.
+
+The fix needs one extra dependency, **[GTK-NoCSD](https://codeberg.org/MorsMortium/gtk-nocsd)**,
+an `LD_PRELOAD` library that gives these apps back the real xfwm4 title bar
+and moves their header bar into the window. The theme then styles that bar as
+a flat grey toolbar. It covers GTK 3, GTK 4, libhandy and libadwaita apps.
+
+On Fedora it is in a third-party COPR:
+
+```
+sudo dnf copr enable hazel-bunny/ricing
+sudo dnf install gtk-nocsd
+```
+
+Try it on one app first:
+
+```
+LD_PRELOAD=/usr/lib64/libgtk-nocsd.so lutris
+```
+
+To use it everywhere, load it at login. Add this to **`~/.zprofile`** (zsh)
+or **`~/.bash_profile`** (bash), then log out and back in:
+
+```
+if [ -r /usr/lib64/libgtk-nocsd.so ]; then
+    export LD_PRELOAD="/usr/lib64/libgtk-nocsd.so${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+```
+
+It has to be a login file. Fedora starts the XFCE session through a
+non-interactive login shell, which never reads `~/.zshrc` or `~/.bashrc`, so
+putting it there only affects apps started from a terminal. The upstream
+example script uses `/usr/lib/`; on Fedora the library is in `/usr/lib64/`.
+Check it reached the session with:
+
+```
+tr '\0' '\n' < /proc/$(pgrep -u $USER -x xfce4-session)/environ | grep LD_PRELOAD
+```
+
+Flatpaks don't inherit the session's `LD_PRELOAD`, and they can't see
+`/usr`. The COPR package also installs a copy in `/opt` for this:
+
+```
+flatpak override --user --filesystem=/opt/gtk-nocsd:ro --env=LD_PRELOAD=/opt/gtk-nocsd/libgtk-nocsd.so
+```
+
+Undo with `flatpak override --user --nofilesystem=/opt/gtk-nocsd --unset-env=LD_PRELOAD`
+rather than `--reset`, which also drops any other global overrides.
+libadwaita apps get the Win2K title bar but keep their GNOME-style insides,
+because libadwaita mostly ignores GTK themes.
+
+**libhandy apps** (Disks, Passwords and Keys) leave no trace in CSS that
+GTK-NoCSD is running, so the theme always styles their header bars as grey
+toolbars. Without GTK-NoCSD loaded, that grey bar becomes their only title
+bar.
+
+**Lutris** has two extras:
+
+- In Lutris, set Preferences → Interface → Theme to **Light**. Its "Default"
+  means dark unless the desktop reports a light colour scheme, which XFCE
+  doesn't.
+- The theme ships a Lutris-only variant, `gtk-3.0/gtk-lutris.css`, that gives
+  the game grid the same sunken border as the sidebar. GTK 3 loads it when
+  Lutris runs with `GTK_THEME=Redmond2K:lutris`. Copy the system launcher and
+  change its `Exec=` line:
+
+  ```
+  sed 's|^Exec=lutris %U$|Exec=env GTK_THEME=Redmond2K:lutris lutris %U|' \
+      /usr/share/applications/net.lutris.Lutris.desktop \
+      > ~/.local/share/applications/net.lutris.Lutris.desktop
+  ```
+
 ## Icons and cursors
 
 Neither is bundled here — both are separate projects, and

@@ -149,3 +149,60 @@ window.background.dialog.solid-csd .homepage > button:checked, window.background
     border-color: @borders;
     background-color: @button_bg_color;
 }
+
+/***************
+ *  GTK-NoCSD  *
+ ***************/
+
+/* GTK-NoCSD (an LD_PRELOAD library) gives CSD apps the real xfwm4 title bar
+   and moves their header bar into the window, inside a grid named
+   "GTKNoCSD". The window loses .csd but the header bar keeps its headerbar
+   node, so the title-bar blue above would still paint it. Here it is part
+   of the window face: flat, no bevel, flush with the window edges.
+   GTK-NoCSD injects its own CSS above theme priority, forcing
+   "headerbar { padding: 0 }" and "headerbar * { margin: 0 }". That already
+   gives buttons no margins and no side inset, so only the vertical gap is
+   added here, as margin on the header bar itself, which it doesn't touch. */
+#GTKNoCSD headerbar,
+#GTKNoCSD headerbar:backdrop {
+    min-height: 0;
+    margin: 3px 0;
+    color: @toolbar_fg_color;
+    background-color: @toolbar_bg_color;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* xfwm4 already shows the title; keep any leftover header title plain. */
+#GTKNoCSD headerbar label.title,
+#GTKNoCSD headerbar label.subtitle,
+#GTKNoCSD headerbar:backdrop label.title,
+#GTKNoCSD headerbar:backdrop label.subtitle {
+    color: @toolbar_fg_color;
+    background-color: transparent;
+}
+
+/* libhandy apps (Disks, Passwords and Keys) put HdyHeaderBars inside the
+   window content and GTK-NoCSD leaves no CSS hook on them: the window keeps
+   .csd.unified and there is no GTKNoCSD container. HdyHeaderBar is the only
+   header bar with .windowhandle, so style those as toolbars too. This
+   assumes GTK-NoCSD runs session-wide; without it a libhandy window shows
+   this grey bar as its title bar instead of title-bar blue. Selector beats
+   "window.csd.unified headerbar" above, which adds the title bevel. */
+window.csd.unified headerbar.windowhandle,
+window.csd.unified headerbar.windowhandle:backdrop {
+    min-height: 0;
+    margin: 3px 0;
+    color: @toolbar_fg_color;
+    background-color: @toolbar_bg_color;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+window.csd.unified headerbar.windowhandle label.title,
+window.csd.unified headerbar.windowhandle label.subtitle {
+    color: @toolbar_fg_color;
+    background-color: transparent;
+}
