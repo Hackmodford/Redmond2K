@@ -956,6 +956,33 @@ XfdesktopIconView.view.label:selected {
 /* Window Buttons */
 /*----------------*/
 
+/* Paint the dark edges over the highlights to avoid GTK's diagonal border joins. */
+#whiskermenu-button:not(:active):not(:checked),
+#XfcePanelWindow .tasklist button:not(:active):not(:checked) {
+    border-color: transparent;
+    background-image: linear-gradient(@borders, @borders), linear-gradient(@borders, @borders),
+                      linear-gradient(@light_shadow, @light_shadow), linear-gradient(@light_shadow, @light_shadow);
+    background-size: 1px 100%, 100% 1px, 100% 1px, 1px 100%;
+    background-position: right top, left bottom, left top, left top;
+    background-origin: border-box;
+    background-clip: border-box;
+    background-repeat: no-repeat;
+    box-shadow: inset -1px 0 @dark_shadow, inset 0 -1px @dark_shadow; }
+
+#whiskermenu-button:active,
+#whiskermenu-button:checked,
+#XfcePanelWindow .tasklist button:active,
+#XfcePanelWindow .tasklist button:checked {
+    border-color: transparent;
+    background-image: linear-gradient(@light_shadow, @light_shadow), linear-gradient(@light_shadow, @light_shadow),
+                      linear-gradient(@borders, @borders), linear-gradient(@borders, @borders),
+                      url("assets/scrollbar_trough.png");
+    background-size: 1px 100%, 100% 1px, 100% 1px, 1px 100%, auto;
+    background-position: right top, left bottom, left top, left top, left top;
+    background-origin: border-box, border-box, border-box, border-box, padding-box;
+    background-clip: border-box, border-box, border-box, border-box, padding-box;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat; }
+
 /* Window Buttons to emulate Windows Explorer bar behavior */
 #tasklist-1 button, #tasklist-2 button, #tasklist-3 button, #tasklist-4 button,
 #tasklist-5 button, #tasklist-6 button, #tasklist-7 button, #tasklist-8 button,
@@ -1188,35 +1215,25 @@ The plugin sizes itself from this border width. */
     margin-bottom: 2px;
     margin-right: 1px;
     border-radius: 0px;
-    border-top: 1px solid @button_bg_color;
-    border-left: 1px solid @button_bg_color;
-    border-right: 1px solid @borders;
-    border-bottom: 1px solid @borders;
-    border-radius: 0px;
+    border: 1px solid transparent;
     background-color: @button_bg_color;
-    box-shadow: inset -1px 0 @dark_shadow, inset 0 -1px @dark_shadow, inset 1px 0 @light_shadow, inset 0 1px @light_shadow;
     outline-offset: -4px;
 }
 
 #whiskermenu-button label {
+    font-family: Tahoma, "MS Sans Serif", sans-serif;
+    font-size: 1.09em;
     margin-left: -2px;
     margin-right: 3px;
     margin-top: 1px;
 }
 
-/* Change active button to checkered button */
 #whiskermenu-button:checked,
 #whiskermenu-button:active {
     margin-top: 2px;
-    border: none;
     box-shadow: none;
-    border-top: 1px solid @borders;
-    border-left: 1px solid @borders;
-    border-bottom: 1px solid @light_shadow;
-    border-right: 1px solid @light_shadow;
     box-shadow: 1px 1px @dark_shadow inset, -1px -1px @button_bg_color inset,
                 0 -1px @light_shadow, 0 -1px @bg_color;
-    background-image: url("assets/scrollbar_trough.png");
     color: @toolbar_fg_color;
     background-color: @button_bg_color; }
 

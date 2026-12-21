@@ -74,6 +74,10 @@ fc-list | grep -i tahoma
 Without Tahoma, everything falls back to `MS Sans Serif` or your default
 sans-serif. It still works; it just isn't right.
 
+The Whisker Menu Start label requests Tahoma Bold even if you choose a
+different desktop font. It uses 109% of the GTK font size to match the
+original Start label's glyph height.
+
 ## GTK + xfwm4 theme
 
 `theme/Redmond2K` covers GTK 2, GTK 3, GTK 4, xfwm4 window decorations, and a
