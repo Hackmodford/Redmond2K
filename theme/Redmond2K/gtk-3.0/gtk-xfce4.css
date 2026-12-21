@@ -46,9 +46,19 @@
     margin: 1px;
     padding: 3px; }
 
+/* Win2K taskbar top edge: 1px face, then 1px white highlight.
+   xfce4-panel forces `border-color: shade(bg, 0.7)` at APPLICATION priority
+   (beats theme CSS), giving a dark line; border-image isn't set by the panel,
+   so it repaints that border in face colour. The window ignores inset
+   box-shadows, so the highlight is a 1px background row inside the border
+   (plugins start below it, so it stays visible). */
 #XfcePanelWindow {
-    box-shadow: 0 1px @light_shadow inset;
-    border-top: @light_shadow 1px solid; }
+    border-image: linear-gradient(@button_bg_color, @button_bg_color) 1; }
+
+#XfcePanelWindow:not(.deskbar) {
+    background-image: linear-gradient(@light_shadow, @light_shadow);
+    background-size: 100% 1px;
+    background-repeat: no-repeat; }
 
 /* Create border outline for Deskbar panels */
 #XfcePanelWindow.deskbar {
