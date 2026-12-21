@@ -1,0 +1,92 @@
+/* Win2K scrollbars for every scrollable element, matching the GTK theme in
+   theme/Redmond2K/gtk-3.0/gtk-scrollbars.css. Everything is !important:
+   sites like YouTube give their own scrollbar parts rounded corners and
+   transparent borders, and any property they set would otherwise win and mix
+   with the bevel. Pages that hide scrollbars with display: none or
+   scrollbar-width: none still do, since neither is touched here. */
+
+/* Chromium ignores ::-webkit-scrollbar on elements with a non-auto
+   scrollbar-color. scrollbar-width is left alone so pages that hide or thin
+   their scrollbars keep doing so. */
+:where(*) {
+    scrollbar-color: auto !important;
+}
+
+:where(*)::-webkit-scrollbar {
+    width: 16px !important;
+    height: 16px !important;
+    background: #d4d0c8 !important;
+}
+
+:where(*)::-webkit-scrollbar-track {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background-color: #d4d0c8 !important;
+    background-clip: padding-box !important;
+    /* A 2x2 image tile; a 2px tiled gradient can be drawn tile by tile on
+       every scrollbar repaint. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23ffffff' d='M1 0h1v1H1zM0 1h1v1H0z'/%3E%3C/svg%3E") !important;
+    background-repeat: repeat !important;
+    background-size: 2px 2px !important;
+    box-shadow: none !important;
+}
+
+:where(*)::-webkit-scrollbar-corner {
+    background: #d4d0c8 !important;
+}
+
+/* Raised bevel: #d4d0c8 then #ffffff top/left, #3f3f3f then #7f7f7f
+   bottom/right; top/left wins the corners, as in Win2K. */
+:where(*)::-webkit-scrollbar-thumb,
+:where(*)::-webkit-scrollbar-button:single-button {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background-color: #d4d0c8 !important;
+    background-image: none !important;
+    background-clip: padding-box !important;
+    box-shadow: inset 1px 1px 0 #d4d0c8, inset -1px -1px 0 #3f3f3f,
+                inset 2px 2px 0 #ffffff, inset -2px -2px 0 #7f7f7f !important;
+}
+
+:where(*)::-webkit-scrollbar-thumb:vertical {
+    width: auto !important;
+    height: auto !important;
+    min-height: 8px !important;
+}
+
+:where(*)::-webkit-scrollbar-thumb:horizontal {
+    width: auto !important;
+    height: auto !important;
+    min-width: 8px !important;
+}
+
+:where(*)::-webkit-scrollbar-button:single-button {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+    background-repeat: no-repeat !important;
+    background-size: auto !important;
+    background-position: 0 0 !important;
+}
+
+/* Pressed buttons go flat with a #7f7f7f rim and the arrow moves 1px. */
+:where(*)::-webkit-scrollbar-button:single-button:active {
+    box-shadow: inset 0 0 0 1px #7f7f7f !important;
+    background-position: 1px 1px !important;
+}
+
+:where(*)::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M7 6h1v1H7zM6 7h3v1H6zM5 8h5v1H5zM4 9h7v1H4z'/%3E%3C/svg%3E") !important;
+}
+
+:where(*)::-webkit-scrollbar-button:single-button:vertical:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M4 6h7v1H4zM5 7h5v1H5zM6 8h3v1H6zM7 9h1v1H7z'/%3E%3C/svg%3E") !important;
+}
+
+:where(*)::-webkit-scrollbar-button:single-button:horizontal:decrement {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M6 7h1v1H6zM7 6h1v3H7zM8 5h1v5H8zM9 4h1v7H9z'/%3E%3C/svg%3E") !important;
+}
+
+:where(*)::-webkit-scrollbar-button:single-button:horizontal:increment {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M6 4h1v7H6zM7 5h1v5H7zM8 6h1v3H8zM9 7h1v1H9z'/%3E%3C/svg%3E") !important;
+}

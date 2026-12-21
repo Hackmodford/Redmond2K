@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Redmond2K Page Bevel",
+  "version": "1.1.0",
+  "description": "Draws a Windows 2000 sunken edge around web pages and Win2K scrollbars, to go with the Redmond2K Brave theme.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["scrollbars.css"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "css": ["viewport.css"],
+      "js": ["bevel.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

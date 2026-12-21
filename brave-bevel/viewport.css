@@ -1,0 +1,108 @@
+/* Top frame only. The page's main scrollbar sits outside bevel.js's overlay,
+   so it is 2px wider/taller and carries the sunken edge itself: the parts get
+   transparent borders that reveal the edge painted in the scrollbar's own
+   background. Part sizes include those borders. bevel.js drops the overlay's matching edge when it measures
+   18px. Chromium takes the viewport scrollbar style from <body> first, then
+   <html>, hence both. */
+
+:where(html, body)::-webkit-scrollbar {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Layer order mirrors the overlay's box-shadow stack. */
+:where(html, body)::-webkit-scrollbar:vertical {
+    background:
+        linear-gradient(to left, #ffffff 1px, transparent 1px),
+        linear-gradient(to top, #ffffff 1px, transparent 1px),
+        linear-gradient(to left, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to top, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to bottom, #3f3f3f 1px, transparent 1px),
+        #d4d0c8 !important;
+}
+
+:where(html, body)::-webkit-scrollbar:horizontal {
+    background:
+        linear-gradient(to top, #ffffff 1px, transparent 1px),
+        linear-gradient(to left, #ffffff 1px, transparent 1px),
+        linear-gradient(to right, #7f7f7f 1px, transparent 1px),
+        linear-gradient(to top, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to left, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to right, transparent 1px, #3f3f3f 1px 2px, transparent 2px),
+        #d4d0c8 !important;
+}
+
+:where(html, body)::-webkit-scrollbar:vertical:corner-present {
+    background:
+        linear-gradient(to left, #ffffff 1px, transparent 1px),
+        linear-gradient(to left, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to bottom, #3f3f3f 1px, transparent 1px),
+        #d4d0c8 !important;
+}
+
+:where(html, body)::-webkit-scrollbar:horizontal:corner-present {
+    background:
+        linear-gradient(to top, #ffffff 1px, transparent 1px),
+        linear-gradient(to right, #7f7f7f 1px, transparent 1px),
+        linear-gradient(to top, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to right, transparent 1px, #3f3f3f 1px 2px, transparent 2px),
+        #d4d0c8 !important;
+}
+
+:where(html, body)::-webkit-scrollbar-corner {
+    background:
+        linear-gradient(to left, #ffffff 1px, transparent 1px),
+        linear-gradient(to top, #ffffff 1px, transparent 1px),
+        linear-gradient(to left, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        linear-gradient(to top, transparent 1px, #d4d0c8 1px 2px, transparent 2px),
+        #d4d0c8 !important;
+}
+
+:where(html, body)::-webkit-scrollbar-track,
+:where(html, body)::-webkit-scrollbar-thumb,
+:where(html, body)::-webkit-scrollbar-button:single-button {
+    border: 0 solid transparent !important;
+}
+
+:where(html, body)::-webkit-scrollbar-track:vertical,
+:where(html, body)::-webkit-scrollbar-thumb:vertical,
+:where(html, body)::-webkit-scrollbar-button:single-button:vertical {
+    border-right-width: 2px !important;
+}
+
+:where(html, body)::-webkit-scrollbar-button:single-button:vertical:decrement {
+    height: 17px !important;
+    border-top-width: 1px !important;
+}
+
+:where(html, body)::-webkit-scrollbar-button:single-button:vertical:increment {
+    height: 18px !important;
+    border-bottom-width: 2px !important;
+}
+
+:where(html, body)::-webkit-scrollbar-track:horizontal,
+:where(html, body)::-webkit-scrollbar-thumb:horizontal,
+:where(html, body)::-webkit-scrollbar-button:single-button:horizontal {
+    border-bottom-width: 2px !important;
+}
+
+:where(html, body)::-webkit-scrollbar-button:single-button:horizontal:decrement {
+    width: 18px !important;
+    border-left-width: 2px !important;
+}
+
+:where(html, body)::-webkit-scrollbar-button:single-button:horizontal:increment {
+    width: 18px !important;
+    border-right-width: 2px !important;
+}
+
+/* With both scrollbars, the corner square carries the bottom-right edge. */
+:where(html, body)::-webkit-scrollbar-button:single-button:vertical:increment:corner-present {
+    height: 16px !important;
+    border-bottom-width: 0 !important;
+}
+
+:where(html, body)::-webkit-scrollbar-button:single-button:horizontal:increment:corner-present {
+    width: 16px !important;
+    border-right-width: 0 !important;
+}

@@ -17,6 +17,8 @@ aren't are called out below.
 | [xfce4-panel/](xfce4-panel/) | A saved panel profile (Start button, quick launch, tasklist, tray, clock) and the Grab Handle plugin |
 | [waterfox/](waterfox/) | A `userChrome.css` that makes Waterfox look period-correct |
 | [firefox/](firefox/) | The same `userChrome.css`, kept separately for Firefox fixes |
+| [brave/](brave/) | An unpacked Brave theme with a Win2K grey tab strip and toolbar |
+| [brave-bevel/](brave-bevel/) | An optional Brave extension that draws a sunken edge and Win2K scrollbars on web pages |
 | [screensaver/](screensaver/) | Wine Saver: a Win2K-style Screen Saver dialog that previews and runs `.scr` files through Wine |
 
 Each directory with anything non-obvious has its own readme. This page is the
@@ -33,7 +35,7 @@ desktop:
 4. [Panel](#panel)
 5. [Sounds](#sounds)
 6. [LightDM greeter](#lightdm-greeter)
-7. [Waterfox / Firefox](#waterfox--firefox)
+7. [Waterfox / Firefox](#waterfox--firefox) or [Brave](#brave)
 8. [Wine Saver](#wine-saver)
 
 ## Fonts
@@ -361,6 +363,42 @@ scale. Waterfox takes it from the desktop; if it renders slightly small or
 lines look blended, check `Gdk/UnscaledDPI` (see the GTK theme section).
 
 Restart the browser.
+
+## Brave
+
+1. Open `brave://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select the [brave/](brave/) directory.
+3. In `brave://settings/appearance`, enable **Use system title bar and borders**
+   to keep the xfwm4 window decorations.
+
+The theme gives the tab strip and toolbar the Win2K window grey (`#D4D0C8`),
+the active tab `#EDECE8`, and the toolbar button icons black (`#000000`).
+Brave shares a colour setting between the active tab and toolbar, so the
+theme uses a two-colour image aligned to the horizontal tab layout. Other
+layouts may not align the same way.
+
+This replaces Brave's GTK theme without changing the desktop GTK theme.
+Select **GTK** again in Appearance to switch back.
+
+Choosing **GTK**, **QT**, **Classic** or a colour in Appearance disables the
+theme. Themes aren't listed in `brave://extensions`, so bring it back by
+clicking **Load unpacked** and selecting [brave/](brave/) again.
+
+### Page bevel and scrollbars (optional)
+
+Themes can't draw a border around the page, so [brave-bevel/](brave-bevel/)
+is a separate extension that adds the Win2K sunken edge as a click-through
+overlay on every page, and gives page scrollbars the Win2K look. The page's
+main scrollbar sits inside the sunken edge, as in Win2K. Load it the same
+way: **Load unpacked** → [brave-bevel/](brave-bevel/). After pulling changes,
+click its reload button in `brave://extensions`.
+
+It needs access to all sites. Brave doesn't run extensions on `brave://`
+pages, the New Tab page, the Chrome Web Store or the PDF viewer, so those have
+no bevel and keep Brave's scrollbars. The overlay covers the outer 2px of the
+page. Pages that style their own scrollbars get the Win2K ones instead. A
+page that hides a scrollbar by setting its width to 0, instead of the usual
+`display: none` or `scrollbar-width: none`, will show it again.
 
 ## Wine Saver
 
