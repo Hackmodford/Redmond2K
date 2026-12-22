@@ -406,8 +406,8 @@ XfdesktopIconView.view.label:selected {
 #XfcePanelWindow #clock-button:checked {
     margin-left: -2px;
     padding-right: 3px;
-    margin-top: 3px;
-    margin-bottom: 2px;
+    margin-top: 2px;
+    margin-bottom: 1px;
     box-shadow: none;
     border-top: 1px solid @dark_shadow;
     border-right: 1px solid @light_shadow;
@@ -480,14 +480,14 @@ XfdesktopIconView.view.label:selected {
 #pulseaudio-button {
     box-shadow: 1px 3px @dark_shadow inset, 0 2px @bg_color inset, 0 -1px @light_shadow inset;
     border-radius: 0px;
-    margin-top: 0px;
+    margin-top: -1px;
     padding-top: 2px;
     margin-left: -3px;
     margin-right: -2px;
     padding-left: 0px;
     border-right: none;
     padding-bottom: 0px;
-    margin-bottom: 1px;
+    margin-bottom: 0;
     background-color: @bg_color;
 }
 
@@ -612,8 +612,8 @@ XfdesktopIconView.view.label:selected {
     margin-left: -2px;
     padding-right: 3px;
     margin-right: 2px;
-    margin-top: 3px;
-    margin-bottom: 2px;
+    margin-top: 2px;
+    margin-bottom: 1px;
     box-shadow: none;
     border-top: 1px solid @dark_shadow;
     border-right: 1px solid @light_shadow;
@@ -755,12 +755,12 @@ XfdesktopIconView.view.label:selected {
 #systray-92 > box.horizontal, #systray-93 > box.horizontal, #systray-94 > box.horizontal, #systray-95 > box.horizontal,
 #systray-96 > box.horizontal, #systray-97 > box.horizontal, #systray-98 > box.horizontal, #systray-99 > box.horizontal {
     box-shadow: 1px 3px @dark_shadow inset, 0 2px @bg_color inset, 0 -1px @light_shadow inset;
-    margin-top: 1px;
-    padding-top: 0;
+    margin-top: 0;
+    padding-top: 1px;
     padding-left: 5px;
     border-right: none;
     padding-bottom: 2px;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
 
 }
 
