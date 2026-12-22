@@ -11,7 +11,8 @@ aren't are called out below.
 
 | Directory | What it is |
 | --- | --- |
-| [theme/](theme/) | The GTK 2/3/4 + xfwm4 theme, plus a Wine colour scheme |
+| [theme/](theme/) | The GTK 2/3/4 + xfwm4 theme, Kvantum theme, and Wine colour scheme |
+| [reference-apps/](reference-apps/) | Matched native widget galleries for comparing GTK 2/3/4 and Qt 6/Kvantum |
 | [Lightdm/](Lightdm/) | A `lightdm-webkit2-greeter` theme styled after the Win2K logon dialog |
 | [sounds/](sounds/) | A freedesktop sound theme built from the Windows ME sounds, with a session-end daemon |
 | [xfce4-panel/](xfce4-panel/) | A saved panel profile (Start button, quick launch, tasklist, tray, clock) and the Grab Handle plugin |
