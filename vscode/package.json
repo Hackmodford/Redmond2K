@@ -1,0 +1,30 @@
+{
+  "name": "redmond2k-theme",
+  "displayName": "Redmond2K Dark",
+  "description": "VS Code 2026 Dark with Win2K grey title/menu bar and status bar, plus SE98 file icons",
+  "version": "1.0.0",
+  "publisher": "hackmodford",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Redmond2K Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/redmond2k-dark.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "redmond2k-se98",
+        "label": "Redmond2K SE98",
+        "path": "./fileicons/se98.json"
+      }
+    ]
+  }
+}

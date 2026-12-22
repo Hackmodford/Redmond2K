@@ -1070,10 +1070,9 @@ XfdesktopIconView.view.label:selected {
     margin-left: -6px;
     margin-right: 4px; }
 
-/* Hack to give the task bar a pseudo handle
-Remove code after this comment to disable the fake handle image.
-Since the task bar name changes based on individual panel layout, support
-up to 99 different positions (99 in case of hypothetical multi-monitor setups with tons of plugins/panels). */
+/* Draw the divider and grip without resampling a border image.
+   The tasklist's ID depends on the panel layout. The standalone Grab Handle
+   plugin uses the same drawing and sizes itself from the left border. */
 
 #tasklist-1 > box.horizontal, #tasklist-2 > box.horizontal, #tasklist-3 > box.horizontal, #tasklist-4 > box.horizontal,
 #tasklist-5 > box.horizontal, #tasklist-6 > box.horizontal, #tasklist-7 > box.horizontal, #tasklist-8 > box.horizontal,
@@ -1099,18 +1098,20 @@ up to 99 different positions (99 in case of hypothetical multi-monitor setups wi
 #tasklist-84 > box.horizontal, #tasklist-85 > box.horizontal, #tasklist-86 > box.horizontal, #tasklist-87 > box.horizontal,
 #tasklist-88 > box.horizontal, #tasklist-89 > box.horizontal, #tasklist-90 > box.horizontal, #tasklist-91 > box.horizontal,
 #tasklist-92 > box.horizontal, #tasklist-93 > box.horizontal, #tasklist-94 > box.horizontal, #tasklist-95 > box.horizontal,
-#tasklist-96 > box.horizontal, #tasklist-97 > box.horizontal, #tasklist-98 > box.horizontal, #tasklist-99 > box.horizontal {
-    border-left: 11px solid;
-    border-image: url("assets/handle.png");
-    border-image-slice: 8 8 6 22;
-}
-
-/* "Grab Handle" panel item (xfce4-panel/handle/), placeable anywhere.
-The plugin sizes itself from this border width. */
+#tasklist-96 > box.horizontal, #tasklist-97 > box.horizontal, #tasklist-98 > box.horizontal, #tasklist-99 > box.horizontal,
 .redmond2k-handle.horizontal {
-    border-left: 11px solid;
-    border-image: url("assets/handle.png");
-    border-image-slice: 8 8 6 22;
+    border-left: 11px solid transparent;
+    background-image:
+        linear-gradient(to right, @dark_shadow 1px, @light_shadow 1px),
+        linear-gradient(@light_shadow, @light_shadow),
+        linear-gradient(@dark_shadow, @dark_shadow),
+        linear-gradient(to right, @light_shadow 1px, @button_bg_color 1px,
+                                  @button_bg_color 2px, @dark_shadow 2px);
+    background-size: 2px calc(100% - 4px), 2px 1px, 2px 1px, 3px 20px;
+    background-position: 2px 2px, 6px 4px, 6px 23px, 6px 4px;
+    background-origin: border-box;
+    background-clip: border-box;
+    background-repeat: no-repeat;
 }
 
 

@@ -19,6 +19,7 @@ aren't are called out below.
 | [firefox/](firefox/) | The same `userChrome.css`, kept separately for Firefox fixes |
 | [brave/](brave/) | An unpacked Brave theme with a Win2K grey tab strip and toolbar |
 | [brave-bevel/](brave-bevel/) | An optional Brave extension that draws a sunken edge and Win2K scrollbars on web pages |
+| [vscode/](vscode/) | VS Code's 2026 Dark theme with a Win2K grey title/menu bar and status bar, plus SE98 file icons ([install](vscode/readme.md)) |
 | [screensaver/](screensaver/) | Wine Saver: a Win2K-style Screen Saver dialog that previews and runs `.scr` files through Wine |
 
 Each directory with anything non-obvious has its own readme. This page is the
@@ -268,10 +269,10 @@ likewise a snapshot and is harmless if the applications aren't installed.
 
 ### Grab handles
 
-The tasklist draws a Win2K grab handle on its left edge by itself. To put one
-anywhere else (e.g. left of the quick-launch icons), install the small
-**Grab Handle** panel plugin in `xfce4-panel/handle/`. It goes into `~/.local`,
-so only the build headers need sudo:
+The tasklist draws an inset Win2K divider and a short grab handle on its left
+edge. To put the same pair anywhere else (e.g. left of the quick-launch icons),
+install the small **Grab Handle** panel plugin in `xfce4-panel/handle/`. It goes
+into `~/.local`, so only the build headers need sudo:
 
 ```
 sudo dnf install xfce4-panel-devel
@@ -480,5 +481,7 @@ come back.
 
 The theme carries the GPLv3 ([theme/Redmond2K/LICENSE](theme/Redmond2K/LICENSE)).
 The greeter is MIT ([Lightdm/Redmond2K/LICENSE](Lightdm/Redmond2K/LICENSE)).
+The VS Code theme is derived from Microsoft's built-in themes, MIT
+([vscode/LICENSE](vscode/LICENSE)).
 Microsoft fonts and sounds are not covered by either and are not redistributed
 by this repo.

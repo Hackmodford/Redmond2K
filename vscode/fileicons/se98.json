@@ -1,0 +1,431 @@
+{
+  "iconDefinitions": {
+    "application-javascript": {
+      "iconPath": "./images/application-javascript.png"
+    },
+    "application-json": {
+      "iconPath": "./images/application-json.png"
+    },
+    "application-octet-stream": {
+      "iconPath": "./images/application-octet-stream.png"
+    },
+    "application-pdf": {
+      "iconPath": "./images/application-pdf.png"
+    },
+    "application-vnd.debian.binary-package": {
+      "iconPath": "./images/application-vnd.debian.binary-package.png"
+    },
+    "application-vnd.ms-excel": {
+      "iconPath": "./images/application-vnd.ms-excel.png"
+    },
+    "application-x-7z-compressed": {
+      "iconPath": "./images/application-x-7z-compressed.png"
+    },
+    "application-x-cd-image": {
+      "iconPath": "./images/application-x-cd-image.png"
+    },
+    "application-x-compressed-tar": {
+      "iconPath": "./images/application-x-compressed-tar.png"
+    },
+    "application-x-desktop": {
+      "iconPath": "./images/application-x-desktop.png"
+    },
+    "application-x-java-archive": {
+      "iconPath": "./images/application-x-java-archive.png"
+    },
+    "application-x-ms-dos-executable": {
+      "iconPath": "./images/application-x-ms-dos-executable.png"
+    },
+    "application-x-ms-shortcut": {
+      "iconPath": "./images/application-x-ms-shortcut.png"
+    },
+    "application-x-object": {
+      "iconPath": "./images/application-x-object.png"
+    },
+    "application-x-php": {
+      "iconPath": "./images/application-x-php.png"
+    },
+    "application-x-python-bytecode": {
+      "iconPath": "./images/application-x-python-bytecode.png"
+    },
+    "application-x-rpm": {
+      "iconPath": "./images/application-x-rpm.png"
+    },
+    "application-x-ruby": {
+      "iconPath": "./images/application-x-ruby.png"
+    },
+    "application-x-sharedlib": {
+      "iconPath": "./images/application-x-sharedlib.png"
+    },
+    "application-x-sqlite3": {
+      "iconPath": "./images/application-x-sqlite3.png"
+    },
+    "application-x-tar": {
+      "iconPath": "./images/application-x-tar.png"
+    },
+    "application-x-theme": {
+      "iconPath": "./images/application-x-theme.png"
+    },
+    "application-x-wine-extension-ini": {
+      "iconPath": "./images/application-x-wine-extension-ini.png"
+    },
+    "application-zip": {
+      "iconPath": "./images/application-zip.png"
+    },
+    "audio-x-generic": {
+      "iconPath": "./images/audio-x-generic.png"
+    },
+    "audio-x-wav": {
+      "iconPath": "./images/audio-x-wav.png"
+    },
+    "folder": {
+      "iconPath": "./images/folder.png"
+    },
+    "folder-documents": {
+      "iconPath": "./images/folder-documents.png"
+    },
+    "folder-download": {
+      "iconPath": "./images/folder-download.png"
+    },
+    "folder-music": {
+      "iconPath": "./images/folder-music.png"
+    },
+    "folder-open": {
+      "iconPath": "./images/folder-open.png"
+    },
+    "folder-pictures": {
+      "iconPath": "./images/folder-pictures.png"
+    },
+    "folder-templates": {
+      "iconPath": "./images/folder-templates.png"
+    },
+    "folder-videos": {
+      "iconPath": "./images/folder-videos.png"
+    },
+    "font-otf": {
+      "iconPath": "./images/font-otf.png"
+    },
+    "font-ttf": {
+      "iconPath": "./images/font-ttf.png"
+    },
+    "font-x-generic": {
+      "iconPath": "./images/font-x-generic.png"
+    },
+    "image-bmp": {
+      "iconPath": "./images/image-bmp.png"
+    },
+    "image-gif": {
+      "iconPath": "./images/image-gif.png"
+    },
+    "image-jpeg": {
+      "iconPath": "./images/image-jpeg.png"
+    },
+    "image-png": {
+      "iconPath": "./images/image-png.png"
+    },
+    "image-svg+xml": {
+      "iconPath": "./images/image-svg+xml.png"
+    },
+    "image-tiff": {
+      "iconPath": "./images/image-tiff.png"
+    },
+    "image-vnd.microsoft.icon": {
+      "iconPath": "./images/image-vnd.microsoft.icon.png"
+    },
+    "image-webp": {
+      "iconPath": "./images/image-webp.png"
+    },
+    "image-x-generic": {
+      "iconPath": "./images/image-x-generic.png"
+    },
+    "image-x-tga": {
+      "iconPath": "./images/image-x-tga.png"
+    },
+    "text-css": {
+      "iconPath": "./images/text-css.png"
+    },
+    "text-html": {
+      "iconPath": "./images/text-html.png"
+    },
+    "text-markdown": {
+      "iconPath": "./images/text-markdown.png"
+    },
+    "text-x-authors": {
+      "iconPath": "./images/text-x-authors.png"
+    },
+    "text-x-c++hdr": {
+      "iconPath": "./images/text-x-c++hdr.png"
+    },
+    "text-x-c++src": {
+      "iconPath": "./images/text-x-c++src.png"
+    },
+    "text-x-changelog": {
+      "iconPath": "./images/text-x-changelog.png"
+    },
+    "text-x-chdr": {
+      "iconPath": "./images/text-x-chdr.png"
+    },
+    "text-x-cmake": {
+      "iconPath": "./images/text-x-cmake.png"
+    },
+    "text-x-copying": {
+      "iconPath": "./images/text-x-copying.png"
+    },
+    "text-x-credits": {
+      "iconPath": "./images/text-x-credits.png"
+    },
+    "text-x-csharp": {
+      "iconPath": "./images/text-x-csharp.png"
+    },
+    "text-x-csrc": {
+      "iconPath": "./images/text-x-csrc.png"
+    },
+    "text-x-generic": {
+      "iconPath": "./images/text-x-generic.png"
+    },
+    "text-x-gettext-translation": {
+      "iconPath": "./images/text-x-gettext-translation.png"
+    },
+    "text-x-install": {
+      "iconPath": "./images/text-x-install.png"
+    },
+    "text-x-java": {
+      "iconPath": "./images/text-x-java.png"
+    },
+    "text-x-log": {
+      "iconPath": "./images/text-x-log.png"
+    },
+    "text-x-lua": {
+      "iconPath": "./images/text-x-lua.png"
+    },
+    "text-x-makefile": {
+      "iconPath": "./images/text-x-makefile.png"
+    },
+    "text-x-ms-regedit": {
+      "iconPath": "./images/text-x-ms-regedit.png"
+    },
+    "text-x-perl": {
+      "iconPath": "./images/text-x-perl.png"
+    },
+    "text-x-python": {
+      "iconPath": "./images/text-x-python.png"
+    },
+    "text-x-qml": {
+      "iconPath": "./images/text-x-qml.png"
+    },
+    "text-x-readme": {
+      "iconPath": "./images/text-x-readme.png"
+    },
+    "text-x-shellscript": {
+      "iconPath": "./images/text-x-shellscript.png"
+    },
+    "text-x-sql": {
+      "iconPath": "./images/text-x-sql.png"
+    },
+    "text-x-tcl": {
+      "iconPath": "./images/text-x-tcl.png"
+    },
+    "text-x-tex": {
+      "iconPath": "./images/text-x-tex.png"
+    },
+    "text-x-vala": {
+      "iconPath": "./images/text-x-vala.png"
+    },
+    "text-xml": {
+      "iconPath": "./images/text-xml.png"
+    },
+    "video-x-generic": {
+      "iconPath": "./images/video-x-generic.png"
+    },
+    "x-office-document": {
+      "iconPath": "./images/x-office-document.png"
+    },
+    "x-office-spreadsheet": {
+      "iconPath": "./images/x-office-spreadsheet.png"
+    }
+  },
+  "file": "text-x-generic",
+  "folder": "folder",
+  "folderExpanded": "folder-open",
+  "rootFolder": "folder",
+  "rootFolderExpanded": "folder-open",
+  "fileExtensions": {
+    "c": "text-x-csrc",
+    "h": "text-x-chdr",
+    "cpp": "text-x-c++src",
+    "cc": "text-x-c++src",
+    "cxx": "text-x-c++src",
+    "hpp": "text-x-c++hdr",
+    "hh": "text-x-c++hdr",
+    "hxx": "text-x-c++hdr",
+    "py": "text-x-python",
+    "pyw": "text-x-python",
+    "pyc": "application-x-python-bytecode",
+    "sh": "text-x-shellscript",
+    "bash": "text-x-shellscript",
+    "zsh": "text-x-shellscript",
+    "ksh": "text-x-shellscript",
+    "bat": "text-x-shellscript",
+    "cmd": "text-x-shellscript",
+    "ps1": "text-x-shellscript",
+    "pl": "text-x-perl",
+    "pm": "text-x-perl",
+    "php": "application-x-php",
+    "rb": "application-x-ruby",
+    "tcl": "text-x-tcl",
+    "js": "application-javascript",
+    "mjs": "application-javascript",
+    "cjs": "application-javascript",
+    "ts": "application-javascript",
+    "tsx": "application-javascript",
+    "jsx": "application-javascript",
+    "json": "application-json",
+    "jsonc": "application-json",
+    "cs": "text-x-csharp",
+    "css": "text-css",
+    "java": "text-x-java",
+    "jar": "application-x-java-archive",
+    "md": "text-markdown",
+    "markdown": "text-markdown",
+    "xml": "text-xml",
+    "xpm": "image-x-generic",
+    "html": "text-html",
+    "htm": "text-html",
+    "lua": "text-x-lua",
+    "qml": "text-x-qml",
+    "vala": "text-x-vala",
+    "sql": "text-x-sql",
+    "tex": "text-x-tex",
+    "log": "text-x-log",
+    "reg": "text-x-ms-regedit",
+    "ini": "application-x-wine-extension-ini",
+    "conf": "application-x-wine-extension-ini",
+    "cfg": "application-x-wine-extension-ini",
+    "desktop": "application-x-desktop",
+    "theme": "application-x-theme",
+    "po": "text-x-gettext-translation",
+    "exe": "application-x-ms-dos-executable",
+    "scr": "application-x-ms-dos-executable",
+    "dll": "application-x-sharedlib",
+    "so": "application-x-sharedlib",
+    "o": "application-x-object",
+    "lnk": "application-x-ms-shortcut",
+    "png": "image-png",
+    "jpg": "image-jpeg",
+    "jpeg": "image-jpeg",
+    "gif": "image-gif",
+    "bmp": "image-bmp",
+    "svg": "image-svg+xml",
+    "ico": "image-vnd.microsoft.icon",
+    "tif": "image-tiff",
+    "tiff": "image-tiff",
+    "webp": "image-webp",
+    "tga": "image-x-tga",
+    "ttf": "font-ttf",
+    "otf": "font-otf",
+    "woff": "font-x-generic",
+    "woff2": "font-x-generic",
+    "pcf": "font-x-generic",
+    "pdf": "application-pdf",
+    "zip": "application-zip",
+    "tar": "application-x-tar",
+    "gz": "application-x-compressed-tar",
+    "bz2": "application-x-compressed-tar",
+    "xz": "application-x-compressed-tar",
+    "7z": "application-x-7z-compressed",
+    "deb": "application-vnd.debian.binary-package",
+    "rpm": "application-x-rpm",
+    "iso": "application-x-cd-image",
+    "wav": "audio-x-wav",
+    "mp3": "audio-x-generic",
+    "ogg": "audio-x-generic",
+    "oga": "audio-x-generic",
+    "flac": "audio-x-generic",
+    "mp4": "video-x-generic",
+    "webm": "video-x-generic",
+    "mkv": "video-x-generic",
+    "sqlite": "application-x-sqlite3",
+    "db": "application-x-sqlite3",
+    "csv": "x-office-spreadsheet",
+    "xls": "application-vnd.ms-excel",
+    "doc": "x-office-document",
+    "docx": "x-office-document",
+    "odt": "x-office-document",
+    "bin": "application-octet-stream"
+  },
+  "fileNames": {
+    "LICENSE": "text-x-copying",
+    "LICENSE.md": "text-x-copying",
+    "LICENSE.txt": "text-x-copying",
+    "COPYING": "text-x-copying",
+    "README": "text-x-readme",
+    "README.md": "text-x-readme",
+    "readme.md": "text-x-readme",
+    "INSTALL": "text-x-install",
+    "install.sh": "text-x-install",
+    "CHANGELOG": "text-x-changelog",
+    "CHANGELOG.md": "text-x-changelog",
+    "AUTHORS": "text-x-authors",
+    "CREDITS": "text-x-credits",
+    "Makefile": "text-x-makefile",
+    "makefile": "text-x-makefile",
+    "GNUmakefile": "text-x-makefile",
+    "CMakeLists.txt": "text-x-cmake"
+  },
+  "languageIds": {
+    "plaintext": "text-x-generic",
+    "c": "text-x-csrc",
+    "cpp": "text-x-c++src",
+    "python": "text-x-python",
+    "shellscript": "text-x-shellscript",
+    "perl": "text-x-perl",
+    "php": "application-x-php",
+    "ruby": "application-x-ruby",
+    "javascript": "application-javascript",
+    "typescript": "application-javascript",
+    "javascriptreact": "application-javascript",
+    "typescriptreact": "application-javascript",
+    "json": "application-json",
+    "jsonc": "application-json",
+    "csharp": "text-x-csharp",
+    "css": "text-css",
+    "java": "text-x-java",
+    "markdown": "text-markdown",
+    "xml": "text-xml",
+    "html": "text-html",
+    "lua": "text-x-lua",
+    "sql": "text-x-sql",
+    "latex": "text-x-tex",
+    "makefile": "text-x-makefile",
+    "cmake": "text-x-cmake",
+    "log": "text-x-log",
+    "ini": "application-x-wine-extension-ini"
+  },
+  "folderNames": {
+    "docs": "folder-documents",
+    "doc": "folder-documents",
+    "images": "folder-pictures",
+    "img": "folder-pictures",
+    "icons": "folder-pictures",
+    "assets": "folder-pictures",
+    "sounds": "folder-music",
+    "audio": "folder-music",
+    "templates": "folder-templates",
+    "downloads": "folder-download",
+    "videos": "folder-videos"
+  },
+  "folderNamesExpanded": {
+    "docs": "folder-documents",
+    "doc": "folder-documents",
+    "images": "folder-pictures",
+    "img": "folder-pictures",
+    "icons": "folder-pictures",
+    "assets": "folder-pictures",
+    "sounds": "folder-music",
+    "audio": "folder-music",
+    "templates": "folder-templates",
+    "downloads": "folder-download",
+    "videos": "folder-videos"
+  },
+  "hidesExplorerArrows": false
+}
