@@ -172,8 +172,8 @@ frame.top=2
 frame.bottom=2
 frame.left=2
 frame.right=2
-text.margin.top=1
-text.margin.bottom=1
+text.margin.top=3
+text.margin.bottom=3
 text.margin.left=2
 text.margin.right=2
 
@@ -287,8 +287,7 @@ text.focus.color=#000000
 [ProgressbarContents]
 inherits=PanelButtonCommand
 frame=false
-interior.element=w-progress-pattern
-interior.x.patternsize=10
+interior.element=w-progress-fill
 
 [ItemView]
 inherits=PanelButtonCommand

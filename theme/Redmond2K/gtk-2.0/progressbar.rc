@@ -68,5 +68,16 @@ style "progressbar"
     }
 }
 
+# The bar is inset by the trough's thickness; match entry.png's 4px (2x)
+# bevel so the fill doesn't cover the inner shadow ring. Separate style
+# (merged, not derived: deriving drops the pixmap engine) so tree views,
+# which share the "progressbar" images, keep their thickness.
+style "progressbar-inset"
+{
+    xthickness = 4
+    ythickness = 4
+}
+
 class "GtkProgressBar*" style "progressbar"
+class "GtkProgressBar*" style "progressbar-inset"
 class "GtkTreeView*" style "progressbar"

@@ -30,14 +30,6 @@ include "panel.rc"
 # Fix icon sizes.
 gtk-icon-sizes="gtk-menu=32,32:gtk-button=40,40:gtk-small-toolbar=24,24:gtk-large-toolbar=32,32:gtk-dnd=32,32:gtk-dialog=32,32"
 
-# Comment the next six lines to stop setting of default font size to accomodate 1080/2160 resolutions.
-style "font"
-{
-    font_name = "Dummy Sans 18"
-}
-widget_class "*" style "font"
-gtk-font-name = "Dummy Sans 18"
-
 style "default"
 {
     # For 4K and up displays #

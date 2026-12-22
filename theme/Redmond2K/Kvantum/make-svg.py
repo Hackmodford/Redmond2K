@@ -304,7 +304,7 @@ emit("w-toolbar-normal", ["F"])
 emit("w-toolbar-handle", ["..WFS..."])
 emit("w-toolbar-separator", [".SW."])
 emit("header-separator", ["SD"])  # fixed name
-emit("w-progress-pattern-normal", ["NNNNNNNN.."])
+emit("w-progress-fill-normal", ["NNNNNNNNNN"])
 emit("w-slidercursor-normal", bevel(RAISED, "F", 11, 11))
 emit("w-splitter-normal", ["."])
 emit("w-splitter-grip-normal", ["."])

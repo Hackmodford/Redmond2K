@@ -1,12 +1,25 @@
 #include <gtk/gtk.h>
 
+/* GTK 2 has no window scaling: fonts follow Xft DPI but sizes stay in device
+ * pixels, so scale the gallery's fixed sizes to match GTK 3/4 and Qt. */
+static int px(int size)
+{
+#if GTK_MAJOR_VERSION == 2
+    int dpi = 0;
+    g_object_get(gtk_settings_get_default(), "gtk-xft-dpi", &dpi, NULL);
+    if (dpi >= 2 * 96 * 1024)
+        return size * (dpi / (96 * 1024));
+#endif
+    return size;
+}
+
 static GtkWidget *box(GtkOrientation orientation)
 {
 #if GTK_MAJOR_VERSION >= 3
     return gtk_box_new(orientation, 8);
 #else
     return orientation == GTK_ORIENTATION_HORIZONTAL
-        ? gtk_hbox_new(FALSE, 8) : gtk_vbox_new(FALSE, 8);
+        ? gtk_hbox_new(FALSE, px(8)) : gtk_vbox_new(FALSE, px(8));
 #endif
 }
 
@@ -32,7 +45,7 @@ static GtkWidget *row(GtkWidget *gallery, const char *caption)
 #else
     gtk_misc_set_alignment(GTK_MISC(label), 0, 0.5);
 #endif
-    gtk_widget_set_size_request(label, 120, -1);
+    gtk_widget_set_size_request(label, px(120), -1);
     append(line, label, FALSE);
     append(gallery, line, FALSE);
     return line;
@@ -86,7 +99,7 @@ static GtkWidget *gallery_list(void)
 #else
     gtk_scrolled_window_set_shadow_type(GTK_SCROLLED_WINDOW(scroll), GTK_SHADOW_IN);
 #endif
-    gtk_widget_set_size_request(scroll, -1, 140);
+    gtk_widget_set_size_request(scroll, -1, px(140));
 
     for (int i = 1; i <= 24; ++i) {
         char text[16];
@@ -114,7 +127,7 @@ static void populate(GtkWidget *window)
     char title[40];
     g_snprintf(title, sizeof(title), "Redmond2K Reference - GTK %d", GTK_MAJOR_VERSION);
     gtk_window_set_title(GTK_WINDOW(window), title);
-    gtk_window_set_default_size(GTK_WINDOW(window), 640, 540);
+    gtk_window_set_default_size(GTK_WINDOW(window), px(640), px(540));
 #if GTK_MAJOR_VERSION >= 4
     gtk_widget_set_margin_top(gallery, 12);
     gtk_widget_set_margin_bottom(gallery, 12);
@@ -122,7 +135,7 @@ static void populate(GtkWidget *window)
     gtk_widget_set_margin_end(gallery, 12);
     gtk_window_set_child(GTK_WINDOW(window), gallery);
 #else
-    gtk_container_set_border_width(GTK_CONTAINER(window), 12);
+    gtk_container_set_border_width(GTK_CONTAINER(window), px(12));
     gtk_container_add(GTK_CONTAINER(window), gallery);
 #endif
 

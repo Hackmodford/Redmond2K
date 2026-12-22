@@ -45,6 +45,27 @@ QT_STYLE_OVERRIDE=kvantum ./build/qt6
 
 Reopen the galleries after editing a theme. On a copied GTK install, update
 the installed theme first; a symlink to the repo picks up edits on restart.
+For Kvantum, repeat the copy above to refresh both the config and SVG.
+
+### Match the Qt font on XFCE
+
+Kvantum styles the widgets; it doesn't set the application font. For Qt 6,
+install `qt6ct` if needed, then set **Fonts → General** to the same family and
+size as XFCE's **Appearance → Fonts**. The Qt font picker uses whole points.
+To match the [recommended Tahoma 8.25 pt](../README.md#gtk--xfwm4-theme),
+save Tahoma in the picker, close `qt6ct`, then change the second comma-separated
+value on the `[Fonts]` section's `general=` line in
+`${XDG_CONFIG_HOME:-$HOME/.config}/qt6ct/qt6ct.conf` to `8.25`.
+
+Launch the gallery with the Qt 6 platform theme explicitly, especially if
+your session exports `QT_QPA_PLATFORMTHEME=qt5ct`:
+
+```sh
+QT_QPA_PLATFORMTHEME=qt6ct QT_STYLE_OVERRIDE=kvantum ./build/qt6
+```
+
+Match the font and scale before comparing text. Qt and GTK can still differ
+in glyph positioning and antialiasing.
 
 ## Compare
 
@@ -64,5 +85,10 @@ the installed theme first; a symlink to the repo picks up edits on restart.
    indicator dimensions, and selection colours on individual controls.
    The closest native control can have a different layout or popup
    implementation, so a whole-window diff is not a pass/fail test.
+
+**Known Kvantum difference:** GTK 3 draws a white highlight 1 px down and
+right of the disabled checkbox text. Stock Kvantum skips text shadows on
+disabled checkbox labels. Enabling `text.shadow` would change the enabled
+labels instead, so Redmond2K leaves it off.
 
 Wine/Win32 and browser-specific UI aren't covered by these galleries.
