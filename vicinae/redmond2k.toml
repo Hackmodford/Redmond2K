@@ -1,0 +1,50 @@
+[meta]
+name = "Redmond2K"
+description = "Classic Windows 2000 colors for Vicinae"
+variant = "light"
+
+[colors.core]
+background = "#D4D0C8"
+foreground = "#000000"
+secondary_background = "#EDECE8"
+border = "#3F3F3F"
+accent = "#002468"
+accent_foreground = "#FFFFFF"
+
+[colors.main_window]
+border = "colors.core.accent_foreground"
+outer_border = "colors.core.border"
+footer = { background = "colors.core.background" }
+
+[colors.settings_window]
+border = "colors.core.border"
+
+[colors.text]
+selection = { background = "colors.core.accent", foreground = "colors.core.accent_foreground" }
+
+[colors.text.links]
+default = "colors.core.accent"
+
+[colors.input]
+background = "colors.core.accent_foreground"
+border = "#7F7F7F"
+border_focus = "colors.core.accent"
+
+[colors.button.primary]
+background = "colors.core.secondary_background"
+hover = { background = "colors.core.accent_foreground", foreground = "colors.core.foreground" }
+
+[colors.list.item.hover]
+background = "colors.core.secondary_background"
+secondary_foreground = "colors.text.muted"
+
+[colors.list.item.selection]
+background = "colors.core.accent"
+foreground = "colors.core.accent_foreground"
+
+[colors.grid.item]
+background = "colors.core.secondary_background"
+selection = { outline = "colors.core.accent" }
+
+[colors.scrollbars]
+background = "colors.core.border"

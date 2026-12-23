@@ -1,0 +1,147 @@
+@define-color bg_color #D4D0C8;
+@define-color window_bg @bg_color;
+@define-color fg_color #000000;
+@define-color base_color #FFFFFF;
+@define-color window_border_color #3F3F3F;
+@define-color light_shadow @base_color;
+@define-color dark_shadow #7F7F7F;
+@define-color hover_color #EDECE8;
+
+@define-color selected_bg_color #002468;
+@define-color selected_fg_color #FFFFFF;
+@define-color input_color #000000;
+@define-color caret_color @selected_bg_color;
+
+@define-color item_name @fg_color;
+@define-color item_text #7F7F7F;
+@define-color item_box_selected @selected_bg_color;
+@define-color item_text_selected @selected_fg_color;
+@define-color item_name_selected @selected_fg_color;
+@define-color item_shortcut_color #3F3F3F;
+@define-color item_shortcut_color_sel @selected_fg_color;
+
+/* Ulauncher's toplevel is a transparent window with a 20px shadow margin
+   around .app; the Redmond2K GTK theme would paint it grey, so clear it. */
+window.background {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Same frame as xfwm4 (see the xfwm4 border xpms): outer
+   face/dark line, inner white/shadow line, then 3px of face. GTK paints
+   inset shadows last-on-top, so the shadow owns the inner corners. */
+.app {
+    background-color: @window_bg;
+    border-style: solid;
+    border-width: 1px;
+    border-color: @window_bg @window_border_color @window_border_color @window_bg;
+    border-radius: 0;
+    box-shadow: inset 1px 1px @light_shadow, inset -1px -1px @dark_shadow;
+    padding: 3px;
+}
+
+/* Win2K sunken text field: shadow/white outer line, dark/face inner line. */
+.input {
+    color: @input_color;
+    background-color: @base_color;
+    border-style: solid;
+    border-width: 1px;
+    border-color: @dark_shadow @light_shadow @light_shadow @dark_shadow;
+    border-radius: 0;
+    box-shadow: inset -1px -1px @window_bg, inset 1px 1px @window_border_color;
+}
+
+/* The entry row. UlauncherWindow.ui hard-codes 15px/20px margins on the
+   entry and 15px on the gear; negative margins on the row itself shrink it
+   so the entry sits ~4px inside the frame at its normal size. The right
+   margin also pushes the 24px gear (+15px margin) past the frame into the
+   transparent shadow margin, since GTK3 CSS can't hide a widget. (Negative
+   margins on the entry itself only stretch its drawing, so keep them here.) */
+.app > box:not(.result-box) {
+    margin: -11px -55px -11px -16px;
+}
+
+.input *:selected,
+.input *:focus,
+*:selected:focus {
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+}
+
+.item-text {
+    color: @item_text;
+}
+
+.item-name {
+    color: @item_name;
+}
+
+/* Inset the list to the entry's edges so the selection bar lines up with
+   the search field. */
+.result-box {
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+/* result_item.ui / small_result_item.ui hard-code 20px / 23px side margins
+   on the row content; pull them in so icons line up with the field's text
+   (1px border + 3px padding). The normal row's 40px icon sits centred in a
+   50px slot, hence the extra 5px on its left. */
+.item-container {
+    margin-left: -21px;
+    margin-right: -16px;
+}
+
+/* Normal rows have fixed widths (50 + 5 + 410 + 15 + 44px), so the space
+   freed above collects after the shortcut; give it to the shortcut's left
+   margin to keep it right-aligned with the field. Its 44px width-request
+   counts that margin, so restore the 44px as a CSS min-width. */
+.item-frame:not(.small-result-item) .item-shortcut {
+    margin-left: 23px;
+    min-width: 44px;
+}
+
+.small-result-item .item-container {
+    margin-left: -19px;
+    margin-right: -19px;
+}
+
+.selected.item-box {
+    background-color: @item_box_selected;
+    border: none;
+}
+
+.selected.item-box .item-text {
+    color: @item_text_selected;
+}
+
+.selected.item-box .item-name,
+.selected.item-box .item-shortcut {
+    color: @item_name_selected;
+    text-shadow: none;
+}
+
+.item-shortcut {
+    color: @item_shortcut_color;
+    text-shadow: none;
+}
+
+/* Hidden: it now sits over the frame edge and shadow margin. Preferences
+   stay reachable from the tray icon. Zero padding/border keep it at its
+   24px width_request so the row margin above stays exact. */
+.prefs-btn {
+    opacity: 0;
+    background: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    border: none;
+    min-width: 0;
+    min-height: 0;
+}
+
+.no-window-shadow {
+    margin: -20px;
+}

@@ -21,6 +21,8 @@ aren't are called out below.
 | [brave/](brave/) | An unpacked Brave theme with a Win2K grey tab strip and toolbar |
 | [brave-bevel/](brave-bevel/) | An optional Brave extension that draws a sunken edge and Win2K scrollbars on web pages |
 | [vscode/](vscode/) | VS Code's 2026 Dark theme with a Win2K grey title/menu bar and status bar, plus SE98 file icons ([install](vscode/readme.md)) |
+| [vicinae/](vicinae/) | A Vicinae launcher theme with Win2K grey and navy selections |
+| [ulauncher/](ulauncher/) | A Ulauncher theme with Win2K bevels and navy selections |
 | [screensaver/](screensaver/) | Wine Saver: a Win2K-style Screen Saver dialog that previews and runs `.scr` files through Wine |
 
 Each directory with anything non-obvious has its own readme. This page is the
@@ -38,7 +40,9 @@ desktop:
 5. [Sounds](#sounds)
 6. [LightDM greeter](#lightdm-greeter)
 7. [Waterfox / Firefox](#waterfox--firefox) or [Brave](#brave)
-8. [Wine Saver](#wine-saver)
+8. [Vicinae](#vicinae)
+9. [Ulauncher](#ulauncher)
+10. [Wine Saver](#wine-saver)
 
 ## Fonts
 
@@ -405,6 +409,57 @@ no bevel and keep Brave's scrollbars. The overlay covers the outer 2px of the
 page. Pages that style their own scrollbars get the Win2K ones instead. A
 page that hides a scrollbar by setting its width to 0, instead of the usual
 `display: none` or `scrollbar-width: none`, will show it again.
+
+## Vicinae
+
+Install the [Redmond2K theme](vicinae/redmond2k.toml) for your user:
+
+```sh
+themes_dir="${XDG_DATA_HOME:-$HOME/.local/share}/vicinae/themes"
+install -Dm644 vicinae/redmond2k.toml "$themes_dir/redmond2k.toml"
+```
+
+In the launcher, run **Set Theme** and choose **Redmond2K**, or run
+`vicinae theme set redmond2k`. Use **Set Theme** again to switch back.
+
+The theme sets the grey window face, navy selections with white text, and a
+two-line frame. For square outer corners and an opaque window, merge these
+settings into your existing Vicinae config (usually
+`~/.config/vicinae/settings.json`):
+
+```json
+{
+  "launcher_window": {
+    "rounding": 0,
+    "opacity": 1.0,
+    "material": "none"
+  }
+}
+```
+
+If you already installed Tahoma, you can also set `font.normal.family` to
+`"Tahoma"`. These settings affect all Vicinae themes. The TOML theme can't
+change the shape of result rows or draw GTK's directional bevels.
+
+## Ulauncher
+
+Install the [Redmond2K theme](ulauncher/redmond2k/) for your user:
+
+```sh
+theme_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ulauncher/user-themes/redmond2k"
+install -Dm644 ulauncher/redmond2k/manifest.json "$theme_dir/manifest.json"
+install -Dm644 ulauncher/redmond2k/theme.css "$theme_dir/theme.css"
+install -Dm644 ulauncher/redmond2k/theme-gtk-3.20.css "$theme_dir/theme-gtk-3.20.css"
+```
+
+In Ulauncher Preferences → Appearance, choose **Redmond2K**. The theme adds
+square corners, a grey raised window frame, a white recessed search field, and
+navy result selections. It also hides the launcher's settings gear (GTK3 CSS
+can't remove it, so it's transparent and moved outside the frame), so open
+Preferences from Ulauncher's tray icon (keep the indicator icon enabled).
+Ulauncher reloads the theme when you select it.
+Press **Ctrl+Space** to open the launcher (change its shortcut in Preferences
+if it conflicts with another application).
 
 ## Wine Saver
 
