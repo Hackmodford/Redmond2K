@@ -1,0 +1,109 @@
+/**
+ * @name Redmond2K
+ * @author Hackmodford
+ * @description Win2K window face around Discord's edges: grey title bar and server list, and a sunken edge around the channels and chat. Everything inside keeps Discord's own theme.
+ * @version 1.0.0
+ * @source https://github.com/Hackmodford/Redmond2K
+ */
+
+/* Discord's class names end in a hash that changes between builds
+   (bar_c38106 became bar_3zSH5d), so everything here matches the stable
+   prefix. The app shell is the grid that has the title bar as a direct
+   child; its grid areas are titleBar / guildsList / channelsList + page. */
+
+/* ---- Window face: title bar and server list ---------------------------- */
+
+[class^="base_"]:has(> [class^="bar_"]) {
+    background: #d4d0c8;
+}
+
+/* The server list paints its own dark background over the shell's. */
+[class^="base_"]:has(> [class^="bar_"]) :is(nav[class*="guilds_"], [class^="sidebar_"] > [class*="guilds_"]) {
+    background: transparent !important;
+}
+
+/* Text and icons in the title bar and server list sit on the grey face, so
+   they need black instead of Discord's dark-theme light greys. */
+[class^="base_"]:has(> [class^="bar_"]) > [class^="bar_"],
+[class^="base_"]:has(> [class^="bar_"]) :is(nav[class*="guilds_"], [class^="sidebar_"] > [class*="guilds_"]) {
+    --text-default: #000000;
+    --text-strong: #000000;
+    --text-muted: #3f3f3f;
+    --interactive-text-default: #000000;
+    --interactive-text-hover: #000000;
+    --interactive-text-active: #000000;
+    --interactive-icon-default: #000000;
+    --interactive-icon-hover: #000000;
+    --icon-default: #000000;
+    --icon-strong: #000000;
+    --icon-muted: #3f3f3f;
+    --app-frame-border: #7f7f7f;
+    color: #000000;
+}
+
+/* Unread/selected pill beside each server: selection navy, not text colour. */
+[class^="base_"]:has(> [class^="bar_"]) :is(nav[class*="guilds_"], [class^="sidebar_"] > [class*="guilds_"]) [class^="wrapper_"] > [class^="item_"] {
+    background-color: #002468;
+}
+
+/* Title bar buttons (back/forward, inbox, help, ...) are flat Win2K toolbar
+   buttons: a 1px raised edge on hover, 1px sunken while pressed. Discord's
+   button classes differ per button and build, so this takes the innermost
+   clickable element in the bar's leading/trailing groups. */
+[class^="base_"]:has(> [class^="bar_"]) > [class^="bar_"] > :is([class^="leading_"], [class^="trailing_"]) :is(button, [role="button"]):not(:has(button, [role="button"])):not([class*="winButton"]) {
+    border-radius: 0 !important;
+}
+
+[class^="base_"]:has(> [class^="bar_"]) > [class^="bar_"] > :is([class^="leading_"], [class^="trailing_"]) :is(button, [role="button"]):not(:has(button, [role="button"])):not([class*="winButton"]):not(:disabled, [aria-disabled="true"]):hover {
+    background: transparent !important;
+    box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #7f7f7f !important;
+}
+
+[class^="base_"]:has(> [class^="bar_"]) > [class^="bar_"] > :is([class^="leading_"], [class^="trailing_"]) :is(button, [role="button"]):not(:has(button, [role="button"])):not([class*="winButton"]):not(:disabled, [aria-disabled="true"]):hover:active {
+    box-shadow: inset 1px 1px 0 #7f7f7f, inset -1px -1px 0 #ffffff !important;
+}
+
+/* Pressed contents shift 1px down-right, as in Win2K. */
+[class^="base_"]:has(> [class^="bar_"]) > [class^="bar_"] > :is([class^="leading_"], [class^="trailing_"]) :is(button, [role="button"]):not(:has(button, [role="button"])):not([class*="winButton"]):not(:disabled, [aria-disabled="true"]):hover:active > * {
+    transform: translate(1px, 1px);
+}
+
+/* Etched separator under the Home button: shadow line, white line below. */
+[class^="base_"]:has(> [class^="bar_"]) [class^="guildSeparator_"] {
+    border-radius: 0;
+    box-shadow: 0 1px 0 #ffffff;
+}
+
+/* An 8px strip under the channel list that also runs under the server
+   list; it would leave a dark band at the bottom of the grey face. */
+[class^="base_"]:has(> [class^="bar_"]) [class^="sidebar_"]::after {
+    display: none;
+}
+
+/* ---- Sunken edge around channels + chat -------------------------------- */
+
+/* The channel list and chat are separate grid cells, so the edge is a
+   pointer-transparent pseudo-element spanning both, placed with the shell's
+   own grid line names (subgrids inherit them). The 2px right/bottom margin
+   leaves room for the white and face lines outside the content, as with a
+   Win2K client edge; top/left fall on Discord's existing 1px frame border. */
+[class^="base_"]:has(> [class^="bar_"]) > [class^="content_"] {
+    margin: 0 2px 2px 0;
+}
+
+[class^="base_"]:has(> [class^="bar_"]) > [class^="content_"]::after {
+    content: "";
+    grid-column: guildsEnd / end;
+    grid-row: titleBarEnd / end;
+    margin: 0 -2px -2px 0;
+    pointer-events: none;
+    /* Below the user panel (z-index 10), which straddles the server list. */
+    z-index: 9;
+    box-shadow: inset 1px 1px 0 #7f7f7f, inset -1px -1px 0 #ffffff,
+                inset 2px 2px 0 #3f3f3f, inset -2px -2px 0 #d4d0c8;
+}
+
+/* Square the rounded top-left corner of the channel list and notice bar. */
+[class^="base_"]:has(> [class^="bar_"]) :is([class*="sidebarListRounded_"], [class^="notice_"]) {
+    border-radius: 0 !important;
+}

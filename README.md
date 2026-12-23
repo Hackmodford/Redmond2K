@@ -22,6 +22,7 @@ aren't are called out below.
 | [brave-bevel/](brave-bevel/) | An optional Brave extension that draws a sunken edge and Win2K scrollbars on web pages |
 | [vscode/](vscode/) | VS Code's 2026 Dark theme with a Win2K grey title/menu bar and status bar, plus SE98 file icons ([install](vscode/readme.md)) |
 | [vicinae/](vicinae/) | A Vicinae launcher theme with Win2K grey and navy selections |
+| [discord/](discord/) | A BetterDiscord theme with a Win2K grey title bar and server list, and a sunken chat area |
 | [ulauncher/](ulauncher/) | A Ulauncher theme with Win2K bevels and navy selections |
 | [screensaver/](screensaver/) | Wine Saver: a Win2K-style Screen Saver dialog that previews and runs `.scr` files through Wine |
 
@@ -42,7 +43,8 @@ desktop:
 7. [Waterfox / Firefox](#waterfox--firefox) or [Brave](#brave)
 8. [Vicinae](#vicinae)
 9. [Ulauncher](#ulauncher)
-10. [Wine Saver](#wine-saver)
+10. [Discord](#discord)
+11. [Wine Saver](#wine-saver)
 
 ## Fonts
 
@@ -460,6 +462,23 @@ Preferences from Ulauncher's tray icon (keep the indicator icon enabled).
 Ulauncher reloads the theme when you select it.
 Press **Ctrl+Space** to open the launcher (change its shortcut in Preferences
 if it conflicts with another application).
+
+## Discord
+
+With [BetterDiscord](https://betterdiscord.app/) installed, link the
+[theme](discord/redmond2k.theme.css) into its themes folder:
+
+```sh
+ln -s "$PWD/discord/redmond2k.theme.css" ~/.config/BetterDiscord/themes/
+```
+
+Enable **Redmond2K** in User Settings → BetterDiscord → Themes. Like the
+VS Code theme, it only changes the outer edges. The title bar and server list
+use the grey window colour, with navy server indicators and Win2K flat
+toolbar buttons, and the channel list
+and chat get a sunken Win2K edge. Everything inside the sunken area keeps Discord's own theme. Discord changes its class
+names between builds, so the theme matches only the stable part of each name.
+If a Discord update breaks the layout, check those selectors first.
 
 ## Wine Saver
 
