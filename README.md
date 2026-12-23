@@ -463,6 +463,24 @@ Ulauncher reloads the theme when you select it.
 Press **Ctrl+Space** to open the launcher (change its shortcut in Preferences
 if it conflicts with another application).
 
+### Darker tray icon
+
+The Fedora Ulauncher package ships a charcoal tray icon for light panels.
+Install it as a per-user override without changing your icon theme:
+
+```sh
+icon=/usr/share/icons/ubuntu-mono-light/scalable/apps/ulauncher-indicator.svg
+icon_theme="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor"
+for size in scalable 48x48; do
+  install -Dm644 "$icon" "$icon_theme/$size/apps/ulauncher-indicator.svg"
+done
+gtk-update-icon-cache --force --ignore-theme-index "$icon_theme"
+xfce4-panel -r
+```
+
+The cache refresh makes GTK pick up the new files. To revert, remove the two
+user copies, refresh the cache again, and restart the panel.
+
 ## Discord
 
 With [BetterDiscord](https://betterdiscord.app/) installed, link the
