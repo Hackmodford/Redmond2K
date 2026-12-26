@@ -1,8 +1,8 @@
 style "color-fix-combo"
 {
     #Button::min-button-length = 3000
-    xthickness = 0
-    ythickness = 2
+    xthickness = 8
+    ythickness = 5
 
     fg[ACTIVE] =  @fg_color
     fg[INSENSITIVE] = @disabled_fg_color
@@ -18,6 +18,15 @@ style "color-fix-combo"
 
     engine "pixmap"
     {
+        # The combo box artwork already draws the arrow button divider.
+        image
+        {
+            function = VLINE
+            detail = "vseparator"
+            file = "assets/null.png"
+            stretch = TRUE
+        }
+
         image
         {
             state = NORMAL

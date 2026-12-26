@@ -48,6 +48,7 @@ style "default"
     GtkCalendar::horizontal-separation = 8
     GtkCheckButton::indicator-size = 30
     GtkCheckButton::indicator-spacing = 4
+    GtkCheckButton::focus-padding = 4
     GtkCheckMenuItem::indicator-size = 30
     GtkComboBox::arrow-size = 30
     GtkDialog::action-area-border = 10
@@ -70,7 +71,7 @@ style "default"
     GtkPaned::margin = 2
     GtkProgressBar::min-horizontal-bar-width = 300
     GtkProgressBar::min-vertical-bar-height = 160
-    GtkProgressBar::min-horizontal-bar-height = 40
+    GtkProgressBar::min-horizontal-bar-height = 44
     GtkProgressBar::min-vertical-bar-width = 44
     GtkScrollbar::min-slider-length = 300
     GtkScrolledWindow::scrollbars-within-bevel = 1

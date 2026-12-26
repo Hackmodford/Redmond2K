@@ -8,7 +8,8 @@ scrollbar {
     border-bottom: 0px solid;
     border: none;
     background-color: @bg_color;
-    background-image: url("assets/scrollbar_trough.png");
+    background-image: -gtk-scaled(url("assets/scrollbar_trough.png"), url("assets/scrollbar_trough@2x.png"));
+    background-size: 2px 2px;
 }
 
 scrollbar trough {

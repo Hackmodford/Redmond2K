@@ -4,8 +4,11 @@
 
 style "button"
 {
-    xthickness = 6
-    ythickness = 6
+    xthickness = 11
+    ythickness = 8
+    GtkWidget::focus-line-width = 2
+    GtkWidget::focus-line-pattern = "\002\002"
+    GtkWidget::focus-padding = 0
 
     engine "pixmap"
     {
@@ -50,13 +53,6 @@ style "button"
             file = "assets/button_checked.png"
             border = {10, 10, 10, 10}
             stretch = TRUE
-        }
-
-        ### Focus ###
-        image
-        {
-            function = FOCUS
-            file = "assets/null.png"
         }
     }
 }

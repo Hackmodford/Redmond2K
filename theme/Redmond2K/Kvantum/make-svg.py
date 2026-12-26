@@ -111,25 +111,17 @@ RAISED = [("F", "D", "tl-corners"), ("W", "S", "tl-corners")]  # face then highl
 SUNKEN = [("S", "W"), ("D", "F")]
 ETCHED = [("S", "W"), ("W", "S")]
 
-# Push buttons: 3px frame so the default button's black ring fits inside
-# the same outer size, as on Win2K.
+# Keep the 3px frame for button sizing; the bevel itself is 2px.
 frame("w-button", "normal", RAISED + [("F", "F")], "F")
-frame("w-button", "pressed", [("K", "K"), ("S", "S"), ("F", "F")], "F")
+frame("w-button", "pressed", SUNKEN + [("F", "F")], "F")
 frame("w-button", "toggled", SUNKEN + [("F", "F")], "F")
-pre = "w-button-default"
-g = bevel([("K", "K")] + RAISED, "F", 7, 7)
-emit(pre, ["."], 1, 1)
-for side, (x0, x1, y0, y1) in {
-        "top": (3, 4, 0, 3), "bottom": (3, 4, 4, 7), "left": (0, 3, 3, 4),
-        "right": (4, 7, 3, 4), "topleft": (0, 3, 0, 3), "topright": (4, 7, 0, 3),
-        "bottomleft": (0, 3, 4, 7), "bottomright": (4, 7, 4, 7)}.items():
-    emit(f"{pre}-{side}", [l[x0:x1] for l in g[y0:y1]])
-newrow()
-emit("button-default-indicator", ["."], 1, 1)  # fixed name; hide default's
+# Kvantum paints these over every default-button state, including pressed.
+frame("w-button", "default", [(".", ".")] * 3)
+emit("button-default-indicator", ["."], 1, 1)
 
 # Small raised buttons: tool, header, spin, drop-down, scrollbar thumb.
 frame("w-sbutton", "normal", RAISED, "F")
-frame("w-sbutton", "pressed", [("S", "S"), ("F", "F")], "F")
+frame("w-sbutton", "pressed", SUNKEN, "F")
 frame("w-sbutton", "toggled", SUNKEN, "F")
 # Toolbar buttons: flat, thin 1px bevel on hover/press (ring 2 empty).
 frame("w-tbutton", "normal", [(".", "."), (".", ".")], ".")
@@ -309,13 +301,14 @@ emit("w-slidercursor-normal", bevel(RAISED, "F", 11, 11))
 emit("w-splitter-normal", ["."])
 emit("w-splitter-grip-normal", ["."])
 
-# Focus: 1px dotted rectangle (tiled every 2px).
+# Leave the corners transparent so independently tiled edges never
+# join at a solid corner dot.
 emit("w-focus-top", ["K."])
 emit("w-focus-bottom", ["K."])
 emit("w-focus-left", ["K", "."])
 emit("w-focus-right", ["K", "."])
 for c in ("topleft", "topright", "bottomleft", "bottomright"):
-    emit(f"w-focus-{c}", ["K"])
+    emit(f"w-focus-{c}", ["."])
 newrow()
 
 # Tree expander: 9x9 boxed +/-

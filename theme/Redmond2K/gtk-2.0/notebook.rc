@@ -4,6 +4,12 @@
 
 style "notebook"
 {
+    xthickness = 6
+    ythickness = 6
+    # GTK 2 counts focus width and curvature toward padding along the tab strip.
+    GtkWidget::focus-line-width = 2
+    GtkWidget::focus-line-pattern = "\002\002"
+    GtkNotebook::tab-curvature = 4
     GtkNotebook ::tab-overlap = 0
     engine "pixmap"
     {
@@ -117,7 +123,8 @@ style "notebook"
             border = {16, 16, 16, 16}
             stretch = TRUE
             gap_file = "assets/tab_gap_top.png"
-            gap_border = {2, 4, 0, 0}
+            # Preserve the frame edge without extending either tab bevel into it.
+            gap_border = {2, 0, 0, 0}
             gap_side = TOP
 
         }
@@ -156,15 +163,6 @@ style "notebook"
             gap_file = "assets/tab_gap_right.png"
             gap_border = {0, 0, 16, 16}
             gap_side = RIGHT
-        }
-
-        ### Focus ###
-        image
-        {
-            function = FOCUS
-            file = "assets/null.png"
-            border = {0, 0, 0, 0}
-            stretch = TRUE
         }
     }
 }

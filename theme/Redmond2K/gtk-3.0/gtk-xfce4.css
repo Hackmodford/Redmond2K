@@ -1316,12 +1316,6 @@ XfdesktopIconView.view.label:selected {
 
 
 #whiskermenu-window entry {
-    border: 1px solid @dark_shadow;
-    border-top-color: @dark_shadow;
-    border-left-color: @dark_shadow;
-    border-right-color: @light_shadow;
-    border-bottom-color: @light_shadow;
-    box-shadow: inset 1px 1px @borders, inset -1px -1px @bg_color;
     background-color: @base_color;
     margin-bottom: 2px;
     margin-left: 2px;

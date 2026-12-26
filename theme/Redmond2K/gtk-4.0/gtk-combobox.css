@@ -1,3 +1,60 @@
+/* GtkDropDown is GTK 4's non-editable combo box. */
+dropdown {
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: @base_color;
+    background-image: linear-gradient(@dark_shadow, @dark_shadow),
+                      linear-gradient(@dark_shadow, @dark_shadow),
+                      linear-gradient(@light_shadow, @light_shadow),
+                      linear-gradient(@light_shadow, @light_shadow);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-position: top, left, bottom, right;
+    background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+    background-repeat: no-repeat;
+    box-shadow: -1px -1px @theme_bg_color inset, 1px 1px @borders inset;
+}
+
+dropdown > button {
+    margin: 1px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+dropdown > button > box {
+    border-spacing: 0;
+}
+
+dropdown > button > box > stack {
+    padding-left: 2px;
+    padding-right: 4px;
+}
+
+dropdown arrow {
+    min-width: 12px;
+    min-height: 16px;
+    margin: 1px;
+    padding: 0 2px;
+    color: @button_fg_color;
+    border-top: 1px solid @button_bg_color;
+    border-left: 1px solid @button_bg_color;
+    border-right: 1px solid @borders;
+    border-bottom: 1px solid @borders;
+    border-radius: 0;
+    background-color: @button_bg_color;
+    box-shadow: inset 1px 1px @light_shadow;
+}
+
+dropdown > button:checked arrow {
+    border-color: @borders;
+    background-color: @button_bg_color;
+    box-shadow: inset 1px 1px @dark_shadow;
+}
+
 /*Dimensions work fine in GTK3, but not 4. Hacky workaround*/
 combobox button:active box,
 combobox button:checked box {
@@ -7,6 +64,52 @@ combobox button:checked box {
 /* Remove CSD styling since this thing is actually a window... */
 combobox > popover {
     margin: -3px;
+}
+
+dropdown > popover.menu.background {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+dropdown > popover.menu.background > contents {
+    padding: 0;
+    border: 1px solid @borders;
+    border-radius: 0;
+    background-color: @base_color;
+    color: @text_color;
+}
+
+dropdown > popover scrolledwindow,
+dropdown > popover viewport {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background-color: @base_color;
+}
+
+dropdown > popover listview {
+    background-color: @base_color;
+    color: @text_color;
+}
+
+dropdown > popover listview > row {
+    padding-left: 2px;
+    border-radius: 0;
+}
+
+dropdown > popover listview > row image {
+    opacity: 0;
+}
+
+dropdown > popover listview > row:selected {
+    border-radius: 0;
+    background-color: @selected_bg_color;
+    color: @selected_fg_color;
+    box-shadow: none;
 }
 
 /* And now style the window/border */

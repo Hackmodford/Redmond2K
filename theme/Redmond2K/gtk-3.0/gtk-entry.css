@@ -1,13 +1,24 @@
+/* Sunken frames: let the top and left strips own the corners instead of mitering. */
+
+entry, combobox {
+    border: 1px solid transparent;
+    border-radius: 0px;
+    background-image: linear-gradient(@dark_shadow, @dark_shadow),
+                      linear-gradient(@dark_shadow, @dark_shadow),
+                      linear-gradient(@light_shadow, @light_shadow),
+                      linear-gradient(@light_shadow, @light_shadow);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-position: top, left, bottom, right;
+    background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+    background-repeat: no-repeat;
+    box-shadow: -1px -1px @theme_bg_color inset, 1px 1px @borders inset; }
+
+
 /* Entry textbox */
 
 entry {
     padding: 3px;
-    border: 1px solid;
-    border-color: @dark_shadow;
-    border-bottom: 1px solid @light_shadow;
-    border-right: 1px solid @light_shadow;
-    border-radius: 0px;
-    box-shadow: 1px 1px @borders inset, -1px -1px @theme_bg_color inset;
     color: @text_color;
     caret-color: @text_color;
     background-color: @theme_base_color; }
@@ -37,6 +48,7 @@ combobox entry {
     margin-top: 1px;
     margin-bottom: 1px;
     box-shadow: none;
+    background-image: none;
     background-color: transparent;
     border: none; }
 
@@ -62,11 +74,15 @@ spinbutton entry:disabled:backdrop {
 spinbutton.horizontal entry,
 spinbutton.vertical entry {
     background-color:transparent;
+    background-image: none;
     border: none;
     box-shadow: none; }
 
 
 /* Hamburger menu entry */
+popover entry {
+    background-image: none; }
+
 popover entry, popover scrolledwindow {
     box-shadow: none;
     background-color: @base_color;

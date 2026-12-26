@@ -4,6 +4,8 @@
 
 style "entry"
 {
+    xthickness = 6
+    ythickness = 6
     GtkWidget::interior_focus = 0
     base[INSENSITIVE] = @bg_color
 

@@ -1,13 +1,7 @@
 /* Combobox settings */
 combobox {
     padding: 1px;
-    background-color: @base_color;
-    border-color: @borders;
-    border: 1px solid @dark_shadow;
-    border-bottom: 1px solid @light_shadow;
-    border-right: 1px solid @light_shadow;
-    border-radius: 0px;
-    box-shadow: 1px 1px @borders inset, -1px -1px @theme_bg_color inset; }
+    background-color: @base_color; }
 
 combobox :checked {
     border-color: @transparent;

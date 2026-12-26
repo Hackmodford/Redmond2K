@@ -27,15 +27,12 @@ expander arrow:checked {
 
 
 /* Combobox arrows */
-/* Make arrows transparent as the arrows are currently
-   imbedded in the button image to allow LibreOffice
-   to display dropdown box arrows. */
+/* The combo button already paints the arrow for LibreOffice. */
 
 
 combobox arrow, combobox arrow:disabled {
     color: transparent;
     margin-right: -4px;
-    /*   background-image: url("assets/arrow_down.png");*/
     background-position: center;
     min-height: 10px;
     min-width: 10px; }
@@ -52,7 +49,8 @@ combobox arrow:disabled {
 
 spinbutton.horizontal > button.down {
     color: transparent;
-    background-image: url("assets/spin_down.png");
+    background-image: -gtk-scaled(url("assets/spin_down.png"), url("assets/spin_down@2x.png"));
+    background-size: 14px 14px;
     background-position: center;
     min-height: 14px;
     min-width: 14px;
@@ -60,7 +58,8 @@ spinbutton.horizontal > button.down {
 
 spinbutton.horizontal > button.up {
     color: transparent;
-    background-image: url("assets/spin_up.png");
+    background-image: -gtk-scaled(url("assets/spin_up.png"), url("assets/spin_up@2x.png"));
+    background-size: 14px 14px;
     background-position: center;
     min-height: 14px;
     min-width: 14px;
@@ -84,8 +83,8 @@ menu > arrow.bottom, .menu > arrow.bottom {
 
 menu menuitem arrow:dir(ltr), .menu menuitem arrow:dir(ltr) {
     margin-left: 10px;
-    -gtk-icon-source: url("assets/arrow_right.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/menu_arrow_right.png"), url("assets/menu_arrow_right@2x.png")); }
 
 menu menuitem:hover > arrow:dir(ltr), .menu menuitem:hover > arrow:dir(ltr) {
     margin-left: 10px;
-    -gtk-icon-source: url("assets/arrow_right_sel.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/menu_arrow_right_sel.png"), url("assets/menu_arrow_right_sel@2x.png")); }

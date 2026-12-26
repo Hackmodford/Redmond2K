@@ -4,6 +4,8 @@
 
 style "scrolledwindow"
 {
+    xthickness = 4
+    ythickness = 4
     GtkScrolledWindow::scrollbar-spacing = 0
     GtkScrolledWindow::scrollbars-within-bevel = 1
 

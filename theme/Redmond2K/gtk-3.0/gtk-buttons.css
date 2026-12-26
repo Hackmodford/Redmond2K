@@ -14,6 +14,21 @@ button {
     box-shadow: inset -1px 0 @dark_shadow, inset 0 -1px @dark_shadow, inset 1px 0 @light_shadow, inset 0 1px @light_shadow;
     outline-offset: -4px; }
 
+/* Paint square strips instead of letting GTK miter unlike border colors. */
+button.text-button:not(.flat):not(:active):not(:checked),
+button.image-button:not(.flat):not(:active):not(:checked),
+.dialog-action-area > button:not(.flat):not(:active):not(:checked) {
+    border-color: transparent;
+    background-image: linear-gradient(@button_bg_color, @button_bg_color),
+                      linear-gradient(@button_bg_color, @button_bg_color),
+                      linear-gradient(@borders, @borders),
+                      linear-gradient(@borders, @borders);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-position: top, left, bottom, right;
+    background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+    background-repeat: no-repeat; }
+
 button:active {
     color: @theme_fg_color;
     box-shadow: 1px 1px @dark_shadow inset;
@@ -44,7 +59,7 @@ button:disabled {
 
 button.flat {
     border-color: transparent;
-    border-radius: 2px;
+    border-radius: 0;
     color: @theme_fg_color;
     box-shadow: none;
     background-color: transparent; }
@@ -75,7 +90,6 @@ button.flat:checked {
 button.flat:disabled {
     text-shadow: 1px 1px @light_shadow;
     border-color: transparent;
-    border-radius: 2px;
     color: @disabled_fg_color;
     box-shadow: none;
     background-color: transparent; }
@@ -90,23 +104,58 @@ combobox button {
     outline-color: transparent;
     outline-offset: -1px;
     background-color: transparent;
-    border: solid;
+    border: solid transparent;
     padding: 0px;
     border-width: 2px 18px 2px 2px;
-    border-image: url("assets/combobox.png");
-    border-image-slice: 4 36 4 4; }
+    /* Hard stops keep the arrow sharp; a 1/8px bias avoids sampling a stop
+       exactly at pixel centers on odd heights. LibreOffice draws the button directly. */
+    background-image:
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% - 0.875px), transparent calc(50% - 0.875px)),
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% + 0.125px), transparent calc(50% + 0.125px)),
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% + 1.125px), transparent calc(50% + 1.125px)),
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% + 2.125px), transparent calc(50% + 2.125px)),
+        linear-gradient(@button_bg_color, @button_bg_color),
+        linear-gradient(@light_shadow, @light_shadow),
+        linear-gradient(@borders, @borders),
+        linear-gradient(@dark_shadow, @dark_shadow),
+        linear-gradient(to right, @button_bg_color 1px, @light_shadow 1px,
+                                 @light_shadow 2px, @button_bg_color 2px,
+                                 @button_bg_color 15px, @dark_shadow 15px,
+                                 @dark_shadow 16px, @borders 16px);
+    background-origin: border-box;
+    background-clip: border-box;
+    background-position: calc(100% - 5px) top, calc(100% - 6px) top,
+                         calc(100% - 7px) top, calc(100% - 8px) top,
+                         right top, calc(100% - 1px) 1px, right bottom,
+                         calc(100% - 1px) calc(100% - 1px), right top;
+    background-size: 7px 100%, 5px 100%, 3px 100%, 1px 100%,
+                     17px 1px, 15px 1px, 16px 1px, 14px 1px, 17px 100%;
+    background-repeat: no-repeat; }
 
 combobox button:checked, combobox button:active {
-    box-shadow: none;
-    outline-color: transparent;
-    outline-offset: -1px;
     outline-width: 1px;
-    background-color: transparent;
-    border: solid;
-    padding: 0px;
+    border-color: transparent;
     border-width: 2px 18px 2px 2px;
-    border-image: url("assets/combobox_checked.png");
-    border-image-slice: 4 36 4 4; }
+    background-image:
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% - 0.875px), transparent calc(50% - 0.875px)),
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% + 0.125px), transparent calc(50% + 0.125px)),
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% + 1.125px), transparent calc(50% + 1.125px)),
+        linear-gradient(to bottom, transparent calc(50% - 1.875px), @button_fg_color calc(50% - 1.875px),
+                                  @button_fg_color calc(50% + 2.125px), transparent calc(50% + 2.125px)),
+        linear-gradient(to bottom, @dark_shadow 1px, transparent 1px,
+                                  transparent calc(100% - 1px), @dark_shadow calc(100% - 1px)),
+        linear-gradient(to right, @dark_shadow 1px, @button_bg_color 1px,
+                                 @button_bg_color 16px, @dark_shadow 16px);
+    background-position: calc(100% - 5px) top, calc(100% - 6px) top,
+                         calc(100% - 7px) top, calc(100% - 8px) top, right top, right top;
+    background-size: 7px 100%, 5px 100%, 3px 100%, 1px 100%, 17px 100%, 17px 100%; }
 
 combobox button:disabled {
     background-color: transparent; }
@@ -324,7 +373,6 @@ toolbar button.flat:checked {
 
 toolbar button.flat:disabled {
     border-color: transparent;
-    border-radius: 2px;
     color: @disabled_fg_color;
     box-shadow: none;
     background-color: transparent; }
@@ -406,41 +454,42 @@ checkbutton.text-button :disabled, radiobutton.text-button :disabled {
     text-shadow: 1px 1px @light_shadow;
     outline-offset: 0; }
 
+/* Match the 16px indicator allocation so GTK doesn't blur the pixel art. */
 check, .check {
-    -gtk-icon-source: url("assets/c_box.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/c_box.png"), url("assets/c_box@2x.png")); }
 
 check:disabled, .check:disabled {
-    -gtk-icon-source: url("assets/c_box_ins.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/c_box_ins.png"), url("assets/c_box_ins@2x.png")); }
 
 check:active, check:checked, .check:active, .check:checked {
-    -gtk-icon-source: url("assets/c_box_checked.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/c_box_checked.png"), url("assets/c_box_checked@2x.png")); }
 
 check:active:disabled, check:checked:disabled, .check:active:disabled, .check:checked:disabled {
-    -gtk-icon-source: url("assets/c_box_ins_checked.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/c_box_ins_checked.png"), url("assets/c_box_ins_checked@2x.png")); }
 
 check:indeterminate, .check:indeterminate {
-    -gtk-icon-source: url("assets/c_box_mixed.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/c_box_mixed.png"), url("assets/c_box_mixed@2x.png")); }
 
 check:indeterminate:disabled, .check:indeterminate:disabled {
-    -gtk-icon-source: url("assets/c_box_ins_mixed.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/c_box_ins_mixed.png"), url("assets/c_box_ins_mixed@2x.png")); }
 
 radio, .radio {
-    -gtk-icon-source: url("assets/radio.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/radio.png"), url("assets/radio@2x.png")); }
 
 radio:disabled, .radio:disabled {
-    -gtk-icon-source: url("assets/radio_ins.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/radio_ins.png"), url("assets/radio_ins@2x.png")); }
 
 radio:active, radio:checked, .radio:active, .radio:checked {
-    -gtk-icon-source: url("assets/radio_checked.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/radio_checked.png"), url("assets/radio_checked@2x.png")); }
 
 radio:active:disabled, radio:checked:disabled, .radio:active:disabled, .radio:checked:disabled {
-    -gtk-icon-source: url("assets/radio_ins_checked.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/radio_ins_checked.png"), url("assets/radio_ins_checked@2x.png")); }
 
 radio:indeterminate, .radio:indeterminate {
-    -gtk-icon-source: url("assets/radio_mixed.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/radio_mixed.png"), url("assets/radio_mixed@2x.png")); }
 
 radio:indeterminate:disabled, .radio:indeterminate:disabled {
-    -gtk-icon-source: url("assets/radio_ins_mixed.png"); }
+    -gtk-icon-source: -gtk-scaled(url("assets/radio_ins_mixed.png"), url("assets/radio_ins_mixed@2x.png")); }
 
 menuitem check, menuitem radio {
     min-height: 16px;

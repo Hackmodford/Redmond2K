@@ -86,6 +86,23 @@ in glyph positioning and antialiasing.
    The closest native control can have a different layout or popup
    implementation, so a whole-window diff is not a pass/fail test.
 
+In the GTK galleries, the unfilled progress track should match the dialog
+face grey, with a sunken bevel and navy fill.
+
+For GTK 3, check that checkbox and radio artwork has hard pixel edges
+at both 1× and 2× window scaling, including on disabled indicators. Check
+that raised text, image, and dialog action buttons have square bevel joins
+and that flat buttons have square corners on hover. Text fields, including
+disabled ones, and both parts of the drop-down should have square corner
+joins at both scales. Check that spin-box and submenu arrows, scrollbar
+troughs, and notebook tab borders also stay crisp at both scales.
+
+With Kvantum, hold **Enabled** to check for a sunken bevel: dark top/left
+edges and light bottom/right edges. In a Qt dialog, the default action should
+show the same bevel without an extra black outline. Tab to a button to check
+that its dotted keyboard-focus outline is visible and the dots don't merge
+at the corners.
+
 **Known Kvantum difference:** GTK 3 draws a white highlight 1 px down and
 right of the disabled checkbox text. Stock Kvantum skips text shadows on
 disabled checkbox labels. Enabling `text.shadow` would change the enabled

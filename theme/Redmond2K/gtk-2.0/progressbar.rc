@@ -11,7 +11,7 @@ style "progressbar"
         {
             function = BOX
             detail = "trough"
-            file = "assets/entry.png"
+            file = "assets/entry_ins.png"
             border = {6, 6, 6, 6}
             stretch = TRUE
             orientation = HORIZONTAL
@@ -21,7 +21,7 @@ style "progressbar"
         {
             function = BOX
             detail = "trough"
-            file = "assets/entry.png"
+            file = "assets/entry_ins.png"
             border = {6, 6, 6, 6}
             stretch = TRUE
             orientation = VERTICAL
@@ -68,7 +68,7 @@ style "progressbar"
     }
 }
 
-# The bar is inset by the trough's thickness; match entry.png's 4px (2x)
+# The bar is inset by the trough's thickness; match the artwork's 4px (2x)
 # bevel so the fill doesn't cover the inner shadow ring. Separate style
 # (merged, not derived: deriving drops the pixmap engine) so tree views,
 # which share the "progressbar" images, keep their thickness.
