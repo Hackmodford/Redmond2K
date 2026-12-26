@@ -1221,6 +1221,12 @@ XfdesktopIconView.view.label:selected {
     outline-offset: -4px;
 }
 
+/* External plugins are embedded in a separate GTK window. */
+#XfcePanelWindowWrapper #whiskermenu-button,
+#XfcePanelWindow .horizontal #whiskermenu-button {
+    margin-left: 2px;
+}
+
 #whiskermenu-button label {
     font-family: Tahoma, "MS Sans Serif", sans-serif;
     font-size: 1.09em;

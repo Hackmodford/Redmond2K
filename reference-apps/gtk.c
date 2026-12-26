@@ -160,6 +160,21 @@ static void populate(GtkWidget *window)
     gtk_widget_set_sensitive(disabled, FALSE);
     append(line, disabled, FALSE);
 
+#if GTK_MAJOR_VERSION >= 3
+    line = row(gallery, "Switches");
+    GtkWidget *on = gtk_switch_new();
+    gtk_switch_set_active(GTK_SWITCH(on), TRUE);
+    gtk_widget_set_valign(on, GTK_ALIGN_CENTER);
+    append(line, on, FALSE);
+    GtkWidget *off = gtk_switch_new();
+    gtk_widget_set_valign(off, GTK_ALIGN_CENTER);
+    append(line, off, FALSE);
+    disabled = gtk_switch_new();
+    gtk_widget_set_sensitive(disabled, FALSE);
+    gtk_widget_set_valign(disabled, GTK_ALIGN_CENTER);
+    append(line, disabled, FALSE);
+#endif
+
     line = row(gallery, "Radio buttons");
 #if GTK_MAJOR_VERSION >= 4
     GtkWidget *first = check("First", FALSE);

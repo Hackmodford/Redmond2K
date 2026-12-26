@@ -1,0 +1,11 @@
+switch:dir(rtl) {
+    background-position: 25% center, calc(25% - 2px) center,
+                         calc(25% - 1px) calc(50% - 3.5px),
+                         calc(25% - 1px) calc(50% + 3.5px),
+                         calc(25% - 1.5px) calc(50% - 2.5px),
+                         calc(25% - 1.5px) calc(50% + 2.5px),
+                         calc(25% - 1.5px) calc(50% - 1.5px),
+                         calc(25% - 1.5px) calc(50% + 1.5px); }
+
+switch:checked:dir(rtl) {
+    background-position: calc(75% + 1px) center; }

@@ -7,15 +7,42 @@ switch {
     border-radius: 0px;
     box-shadow: 1px 1px @borders inset, -1px -1px @theme_bg_color inset;
     color: @fg_color;
+    /* Pixel strips keep the ring's 2px stroke crisp on GTK 3 state changes. */
+    background-image:
+        linear-gradient(to bottom, currentColor 2px, transparent 2px, transparent 8px, currentColor 8px),
+        linear-gradient(to right, currentColor 2px, transparent 2px, transparent 8px, currentColor 8px),
+        linear-gradient(to right, currentColor 2px, transparent 2px, transparent 4px, currentColor 4px),
+        linear-gradient(to right, currentColor 2px, transparent 2px, transparent 4px, currentColor 4px),
+        linear-gradient(to right, currentColor 3px, transparent 3px, transparent 5px, currentColor 5px),
+        linear-gradient(to right, currentColor 3px, transparent 3px, transparent 5px, currentColor 5px),
+        linear-gradient(to right, currentColor 2px, transparent 2px, transparent 6px, currentColor 6px),
+        linear-gradient(to right, currentColor 2px, transparent 2px, transparent 6px, currentColor 6px);
+    background-size: 2px 10px, 10px 2px, 6px 1px, 6px 1px, 8px 1px, 8px 1px, 8px 1px, 8px 1px;
+    background-repeat: no-repeat;
+    background-position: calc(75% + 1px) center, calc(75% + 3px) center,
+                         calc(75% + 2px) calc(50% - 3.5px),
+                         calc(75% + 2px) calc(50% + 3.5px),
+                         calc(75% + 2.5px) calc(50% - 2.5px),
+                         calc(75% + 2.5px) calc(50% + 2.5px),
+                         calc(75% + 2.5px) calc(50% - 1.5px),
+                         calc(75% + 2.5px) calc(50% + 1.5px);
     background-color: @selected_fg_color; }
 
 switch:checked {
     color: @active_title_text;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 2px 10px;
+    background-position: 25% center;
     background-color: @selected_bg_color; }
 
 switch:disabled, switch:checked:disabled {
     color: @disabled_fg_color;
     background-color: @bg_color; }
+
+/* Hide GTK's built-in icons; the trough paints pixel art independently of status-shape settings. */
+switch image, switch image:hover, switch image:disabled {
+    color: transparent;
+    opacity: 0; }
 
 switch slider {
     min-width: 20px;

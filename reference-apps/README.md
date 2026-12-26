@@ -1,10 +1,11 @@
 # Reference apps
 
-These four galleries display the same controls and startup states using each
+These four galleries display comparable controls and startup states using each
 toolkit's native widgets. They share the labels, row order, and requested
 640 × 540 client size, but do not override the theme's colours, fonts, or
 control dimensions. Differences in natural widget sizes are part of what
-you're comparing.
+you're comparing. The GTK 3 and GTK 4 galleries also include switches, initially
+on, off, and disabled. GTK 2 and Qt Widgets have no native switch widget.
 
 ## Build and run
 
@@ -78,9 +79,10 @@ in glyph positioning and antialiasing.
    include the frame only when checking window decorations. Don't rescale
    the images.
 3. Capture the initial state first: enabled and disabled controls, check and
-   radio indicators, 60% progress, and `Item 02` selected. Then compare
-   individual states: hover or hold **Enabled**, focus the editable field,
-   open the drop-down, scroll the list, and switch tabs.
+   radio indicators, 60% progress, and `Item 02` selected. In GTK 3 and 4,
+   check the on, off, and disabled switches too. Then compare individual
+   states: hover or hold **Enabled**, focus the editable field, toggle the
+   enabled switches, open the drop-down, scroll the list, and switch tabs.
 4. Compare like states at actual pixel size. Measure bevels, padding,
    indicator dimensions, and selection colours on individual controls.
    The closest native control can have a different layout or popup
@@ -88,6 +90,9 @@ in glyph positioning and antialiasing.
 
 In the GTK galleries, the unfilled progress track should match the dialog
 face grey, with a sunken bevel and navy fill.
+In GTK 3 and 4, check that the switch symbols remain crisp at both 1× and 2×
+window scaling, including when hovered or disabled. The off ring and on bar
+should have the same stroke thickness.
 
 For GTK 3, check that checkbox and radio artwork has hard pixel edges
 at both 1× and 2× window scaling, including on disabled indicators. Check
