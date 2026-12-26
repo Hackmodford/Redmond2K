@@ -140,6 +140,10 @@ without artefacts. Switch with:
 
 See [theme/Redmond2K/xfwm4/button-styles/](theme/Redmond2K/xfwm4/button-styles/).
 
+Keep the active and inactive titlebar gradient strips 4096 pixels wide. On
+wide windows, a narrower source lets stock xfwm4 wrap the light end of the
+gradient into a seam beside the app icon. The width does not affect layout.
+
 For Wine applications, apply the matching colour scheme:
 
 ```
